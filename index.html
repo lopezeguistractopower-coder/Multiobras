@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULTIOBRAS | Ingeniería, Procura y Construcción</title>
+    <meta name="description" content="Multiobras desarrolla proyectos integrales de Ingeniería, Procura y Construcción (IPC) para los sectores industrial, energético, petrolero y civil.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1" sizes="any">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1" sizes="64x64">
+    <link rel="apple-touch-icon" href="assets/favicon.png?v=1" sizes="180x180">
+    <meta name="theme-color" content="#0b0f17">
+
+    <!-- Fuentes corporativas y condensadas industriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Precarga de imagen crítica del Hero -->
+    <link rel="preload" as="image" href="assets/hero-bombeo-petrolero.webp">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/tailwind.css">
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <style>
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        body {
+            background-color: #05070a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        img,
+        svg {
+            max-width: 100%;
+        }
+        p,
+        h1,
+        h2,
+        h3,
+        button,
+        span {
+            overflow-wrap: break-word;
+        }
+
+        /* Escala tipográfica profesional: jerarquía compacta y consistente */
+        #hero-headline {
+            font-size: clamp(3rem, 7vw, 5.75rem) !important;
+            line-height: 0.92 !important;
+        }
+        section h2,
+        #project-modal h3 {
+            font-size: clamp(2.25rem, 3.6vw, 3.25rem) !important;
+            line-height: 1.02 !important;
+        }
+        section h3 {
+            font-size: clamp(1.75rem, 2.6vw, 2.25rem) !important;
+            line-height: 1.08 !important;
+        }
+        #modal-title,
+        .work-title {
+            font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important;
+            line-height: 1.05 !important;
+        }
+        .project-card h3 {
+            font-size: 1.125rem !important;
+            line-height: 1.35 !important;
+        }
+        #capacidad h3 {
+            font-size: 1rem !important;
+            line-height: 1.35 !important;
+        }
+        #faq-container button span:first-child {
+            line-height: 1.45;
+        }
+        footer h3 {
+            font-size: 0.6875rem !important;
+            line-height: 1.4 !important;
+        }
+        .footer-logo {
+            filter: brightness(0) invert(1);
+        }
+        h4 {
+            font-size: clamp(1.125rem, 1.8vw, 1.25rem) !important;
+            line-height: 1.3 !important;
+        }
+        @media (max-width: 639px) {
+            #hero-headline {
+                font-size: clamp(2.35rem, 11vw, 3rem) !important;
+            }
+            section h2 {
+                font-size: clamp(2rem, 10vw, 2.75rem) !important;
+            }
+            section h3 {
+                font-size: clamp(1.5rem, 7vw, 1.875rem) !important;
+            }
+            #modal-title,
+            .work-title {
+                font-size: clamp(1.5rem, 7vw, 1.875rem) !important;
+            }
+        }
+
+        /* Cuadrícula arquitectónica sutil */
+        .blueprint-grid {
+            background-size: 56px 56px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Oscuro */
+        .glass-dark {
+            background: rgba(11, 15, 23, 0.75);
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        /* Navbar dinámico */
+        #navbar.nav-scrolled {
+            padding-top: 0.5rem;
+        }
+        #navbar.nav-scrolled nav {
+            background: rgba(5, 7, 10, 0.92);
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Subrayado magnético animado en enlaces del nav */
+        .nav-link-cinema {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            padding: 4px 0;
+        }
+        .nav-link-cinema::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: #38bdf8;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link-cinema:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Máscaras tipográficas */
+        .split-line-mask {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.08em;
+            margin-bottom: -0.08em;
+        }
+        .split-word, .split-char, .hero-char {
+            display: inline-block;
+        }
+
+        /* Profundidad Parallax */
+        .depth-frame {
+            overflow: hidden;
+            position: relative;
+        }
+        .depth-img {
+            transform: scale(1.12);
+        }
+
+        /* Tarjetas con elevación */
+        .tilt-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .tilt-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.22);
+        }
+
+        /* Preloader Cinemático con cierre garantizado */
+        #preloader {
+            transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease, visibility 0.45s ease;
+        }
+        #preloader.loaded {
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Zoom suave en tarjetas de proyectos */
+        .project-card img {
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Fila interactiva de obras */
+        .work-row {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .work-row:hover {
+            padding-left: 1.25rem;
+            background: rgba(56, 189, 248, 0.06);
+        }
+        .work-row:hover .work-title {
+            color: #38bdf8;
+        }
+
+        /* Vista previa flotante */
+        #floating-preview {
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Acordeón suave para FAQ */
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-content[hidden] {
+            display: none;
+        }
+        .faq-item.open .faq-content {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-item {
+            scroll-margin-top: 1rem;
+        }
+        .faq-item .faq-icon {
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 640px) {
+            section {
+                scroll-margin-top: 0;
+            }
+            #inicio {
+                min-height: 100svh;
+                padding-bottom: 1.5rem;
+            }
+            #inicio h1 {
+                font-size: clamp(2.65rem, 13vw, 4.25rem);
+            }
+            .faq-inner,
+            .faq-item button {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .faq-item button {
+                cursor: pointer;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Barra superior de progreso */
+        #scroll-progress {
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        html {
+            scroll-padding-top: 5.5rem;
+        }
+        #navbar {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 50;
+            padding: 1rem clamp(1rem, 4vw, 3.5rem);
+            transition: padding 0.3s ease;
+        }
+        #navbar nav {
+            width: min(100%, 1440px);
+            min-height: 3.75rem;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 0.9rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        #navbar.nav-scrolled {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        #navbar.nav-scrolled nav {
+            background: rgba(5, 12, 21, 0.94);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(16px);
+        }
+        .header-logo {
+            display: block;
+            width: auto;
+            height: 2.8rem;
+            flex: 0 0 auto;
+        }
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2.2vw, 2rem);
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .header-cta {
+            flex: 0 0 auto;
+            padding: 0.75rem 1rem;
+            border-radius: 0.55rem;
+            background: #38bdf8;
+            color: #05070a;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .header-cta:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+        .mobile-nav-toggle,
+        .mobile-nav-panel {
+            display: none;
+        }
+        #inicio {
+            min-height: 100svh;
+            padding-top: 8rem;
+        }
+        #inicio .hero-copy {
+            width: min(100%, 1440px);
+            margin: auto;
+            padding: 3rem clamp(0rem, 4vw, 3.5rem);
+            text-align: left;
+        }
+        #inicio .hero-copy h1 {
+            max-width: 970px;
+            letter-spacing: -0.025em;
+        }
+        #inicio .hero-copy > p {
+            margin-left: 0;
+        }
+        #inicio .hero-actions {
+            justify-content: flex-start;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 1.15rem;
+            color: #7dd3fc;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+        .hero-eyebrow::before {
+            width: 2rem;
+            height: 1px;
+            background: currentColor;
+            content: "";
+        }
+        .ipc-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            background: #0b1524;
+        }
+        .ipc-stage {
+            position: relative;
+            min-height: 20rem;
+            overflow: hidden;
+            isolation: isolate;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .ipc-stage:last-child {
+            border-right: 0;
+        }
+        .ipc-stage img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ipc-stage:hover img {
+            transform: scale(1.05);
+        }
+        .ipc-stage::after {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba(11, 21, 36, 0.05) 10%, rgba(11, 21, 36, 0.9) 100%);
+            content: "";
+        }
+        .ipc-stage-copy {
+            position: absolute;
+            right: clamp(1.25rem, 3vw, 2.75rem);
+            bottom: 2rem;
+            left: clamp(1.25rem, 3vw, 2.75rem);
+        }
+        .ipc-stage-number {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: #7dd3fc;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+        .ipc-stage h2 {
+            font-size: clamp(1.9rem, 3.2vw, 3rem);
+            line-height: 0.95;
+        }
+        #strategic-partners {
+            background: #f7f8fb;
+            border-color: transparent;
+        }
+        #strategic-partners h3 {
+            color: #0b1524;
+        }
+        #strategic-partners p {
+            color: #526174;
+        }
+        #strategic-partners .group {
+            background: #fff;
+            border-color: #dbe3ec;
+        }
+        .sector-band {
+            padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 5vw, 5rem);
+            background: #f7f8fb;
+            color: #0b1524;
+        }
+        .sector-band-inner {
+            width: min(100%, 1280px);
+            margin: 0 auto;
+        }
+        .sector-band-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.65fr);
+            align-items: end;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .sector-band-heading h2 {
+            margin-top: 0.55rem;
+            color: #0b1524;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 0.94;
+        }
+        .sector-band-heading p {
+            max-width: 32rem;
+            color: #526174;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .sector-item {
+            min-height: 10rem;
+            padding: 1.5rem 1.25rem 1.5rem 0;
+            border-right: 1px solid #cbd5e1;
+        }
+        .sector-item + .sector-item {
+            padding-left: 1.25rem;
+        }
+        .sector-item:last-child {
+            border-right: 0;
+        }
+        .sector-item span {
+            display: block;
+            margin-bottom: 1.5rem;
+            color: #0369a1;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+        }
+        .sector-item h3 {
+            color: #0b1524;
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .sector-item p {
+            margin-top: 0.65rem;
+            color: #526174;
+            font-size: 0.8rem;
+            line-height: 1.55;
+        }
+        @media (max-width: 820px) {
+            .header-links,
+            .header-cta {
+                display: none;
+            }
+            .mobile-nav-toggle {
+                display: inline-flex;
+                width: 2.75rem;
+                height: 2.75rem;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 0.65rem;
+                color: #fff;
+                font-size: 1rem;
+            }
+            .mobile-nav-panel:not(.hidden) {
+                position: absolute;
+                top: calc(100% - 0.15rem);
+                right: clamp(1rem, 4vw, 3.5rem);
+                left: clamp(1rem, 4vw, 3.5rem);
+                display: grid;
+                gap: 0.15rem;
+                padding: 0.65rem;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 0.85rem;
+                background: rgba(5, 12, 21, 0.97);
+                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+                backdrop-filter: blur(16px);
+            }
+            .mobile-nav-panel a {
+                padding: 0.85rem 0.75rem;
+                border-radius: 0.45rem;
+                color: #e2e8f0;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .mobile-nav-panel a:hover {
+                background: rgba(56, 189, 248, 0.12);
+                color: #7dd3fc;
+            }
+            .mobile-nav-panel .mobile-quote {
+                background: #38bdf8;
+                color: #05070a;
+            }
+            .ipc-showcase {
+                grid-template-columns: 1fr;
+            }
+            .ipc-stage {
+                min-height: 17rem;
+                border-right: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            }
+            .ipc-stage:last-child {
+                border-bottom: 0;
+            }
+            .sector-band-heading {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .sector-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .sector-item:nth-child(2) {
+                border-right: 0;
+            }
+            .sector-item:nth-child(n + 3) {
+                border-top: 1px solid #cbd5e1;
+            }
+            .sector-item:nth-child(3) {
+                padding-left: 0;
+            }
+        }
+        @media (max-width: 480px) {
+            .sector-grid {
+                grid-template-columns: 1fr;
+            }
+            .sector-item,
+            .sector-item + .sector-item,
+            .sector-item:nth-child(3) {
+                min-height: auto;
+                padding: 1.25rem 0;
+                border-right: 0;
+            }
+            .sector-item + .sector-item {
+                border-top: 1px solid #cbd5e1;
+            }
+            .sector-item span {
+                margin-bottom: 0.75rem;
+            }
+        }
+        @media (max-width: 639px) {
+            #navbar {
+                padding: 0.65rem 0.85rem;
+            }
+            #navbar nav {
+                min-height: 3.3rem;
+                padding: 0.35rem 0.65rem;
+            }
+            .header-logo {
+                height: 2.35rem;
+            }
+            #inicio {
+                padding-top: 6rem;
+            }
+            #inicio .hero-copy {
+                padding: 2rem 0;
+            }
+            #inicio .hero-copy h1 {
+                max-width: 100%;
+            }
+            #inicio .hero-copy > p {
+                font-size: 0.95rem;
+            }
+        }
+
+        body.compact-landing {
+            --mo-navy: #0b1524;
+            --mo-ink: #10243a;
+            --mo-muted: #3b4652;
+            --mo-surface: #fff;
+            --mo-surface-soft: #f7f8fb;
+            --mo-border: #e2e8f0;
+            --mo-blue-strong: #0369a1;
+            --mo-cyan-rgb: 56, 189, 248;
+            background: var(--mo-surface-soft);
+            color: var(--mo-ink);
+        }
+        body.compact-landing #navbar.nav-scrolled nav {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: var(--mo-border);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+        }
+        body.compact-landing #navbar.nav-scrolled .header-logo {
+            filter: brightness(0);
+        }
+        body.compact-landing #navbar.nav-scrolled .header-links {
+            color: var(--mo-muted);
+        }
+        body.compact-landing #navbar.nav-scrolled .mobile-nav-toggle {
+            border-color: var(--mo-border);
+            color: var(--mo-ink);
+        }
+        body.compact-landing #navbar.nav-scrolled .mobile-nav-panel {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: var(--mo-border);
+        }
+        body.compact-landing #navbar.nav-scrolled .mobile-nav-panel a:not(.mobile-quote) {
+            color: var(--mo-ink);
+        }
+        body.compact-landing .ipc-showcase {
+            background: var(--mo-navy);
+        }
+        body.compact-landing #inicio {
+            min-height: min(820px, 100svh);
+        }
+        body.compact-landing #inicio .bg-gradient-to-b {
+            background-image:
+                linear-gradient(90deg, rgba(8, 10, 13, 0.5) 0%, rgba(8, 10, 13, 0.18) 62%, rgba(8, 10, 13, 0.08) 100%),
+                linear-gradient(to bottom, rgba(8, 10, 13, 0.42) 0%, rgba(8, 10, 13, 0.12) 48%, var(--mo-navy) 100%);
+        }
+        body.compact-landing #inicio .hero-copy h1 {
+            max-width: 800px;
+        }
+        body.compact-landing #inicio .hero-copy > p {
+            max-width: 38rem;
+        }
+        body.compact-landing .ipc-stage {
+            min-height: 16rem;
+        }
+        body.compact-landing #sectores,
+        body.compact-landing #portafolio-lista,
+        body.compact-landing #capacidad {
+            display: none;
+        }
+        body.compact-landing #empresa,
+        body.compact-landing #servicios-especializados,
+        body.compact-landing #ubicacion,
+        body.compact-landing #faq {
+            border-top: 0;
+            background: var(--mo-surface);
+        }
+        body.compact-landing #empresa,
+        body.compact-landing #servicios-especializados,
+        body.compact-landing #ubicacion {
+            padding-top: clamp(4rem, 8vw, 6.5rem);
+            padding-bottom: clamp(4rem, 8vw, 6.5rem);
+        }
+        body.compact-landing #empresa {
+            background-image: none;
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:not(:first-child) {
+            display: grid;
+            margin-top: 2rem;
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:not(:first-child) .glass-dark {
+            border-color: var(--mo-border);
+            border-radius: 1rem;
+            background: var(--mo-surface-soft);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+            backdrop-filter: none;
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:not(:first-child) h3 {
+            color: var(--mo-ink);
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:not(:first-child) p {
+            color: var(--mo-muted);
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            text-wrap: pretty;
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:first-child {
+            margin-bottom: 2rem;
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:first-child h2,
+        body.compact-landing #servicios-especializados h2,
+        body.compact-landing #ubicacion h2 {
+            color: var(--mo-ink);
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:first-child p,
+        body.compact-landing #servicios-especializados > .max-w-7xl > div:first-child p,
+        body.compact-landing #ubicacion p {
+            color: var(--mo-muted);
+        }
+        body.compact-landing #empresa > .max-w-7xl > .grid:first-child p {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            text-wrap: pretty;
+        }
+        body.compact-landing #ubicacion .location-description {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            text-wrap: pretty;
+        }
+        body.compact-landing #empresa .text-skybrand-400,
+        body.compact-landing #servicios-especializados .text-skybrand-400,
+        body.compact-landing #ubicacion .text-skybrand-400,
+        body.compact-landing #ubicacion .text-skybrand-600 {
+            color: var(--mo-blue-strong);
+        }
+        body.compact-landing #strategic-partners {
+            margin-top: 2rem;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            border: 1px solid var(--mo-border);
+            border-radius: 1rem;
+            background: var(--mo-surface-soft);
+        }
+        body.compact-landing #strategic-partners .group {
+            height: 7rem;
+        }
+        body.compact-landing #strategic-partners .group:first-child {
+            border-color: var(--mo-navy);
+            background: var(--mo-navy);
+        }
+        body.compact-landing #strategic-partners .group:nth-child(2),
+        body.compact-landing #strategic-partners .group:nth-child(3) {
+            border-color: var(--mo-border);
+            background: #fff;
+        }
+        body.compact-landing #company-values {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            width: calc(100% + 2rem);
+            margin-left: -1rem;
+            background: var(--mo-navy);
+        }
+        body.compact-landing #company-values > img {
+            object-fit: cover;
+            object-position: center;
+        }
+        body.compact-landing #company-values .company-values-shade {
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(8, 10, 13, 0.84) 0%, rgba(8, 10, 13, 0.64) 54%, rgba(8, 10, 13, 0.36) 100%);
+        }
+        body.compact-landing #company-values .company-values-bottom-shade {
+            z-index: 1;
+            background: linear-gradient(0deg, rgba(11, 21, 36, 0.88), transparent 62%);
+        }
+        body.compact-landing #company-values .company-values-content {
+            display: flex;
+            min-height: 640px;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 7rem clamp(1.25rem, 3vw, 2rem) 2rem;
+        }
+        body.compact-landing #company-values .company-values-features {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(11, 21, 36, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        body.compact-landing #company-values .company-values-feature {
+            padding: 1.25rem;
+        }
+        body.compact-landing #company-values .company-values-feature + .company-values-feature {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        body.compact-landing #company-values .company-value-check {
+            display: inline-flex;
+            width: 1.75rem;
+            height: 1.75rem;
+            flex: 0 0 1.75rem;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: var(--mo-blue-strong);
+            color: #fff;
+            font-size: 0.75rem;
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            body.compact-landing #company-values .company-values-feature + .company-values-feature {
+                border-top: 0;
+            }
+            body.compact-landing #company-values .company-values-feature:nth-child(even) {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            body.compact-landing #company-values .company-values-feature:nth-child(n + 3) {
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (min-width: 1024px) {
+            body.compact-landing #company-values .company-values-feature + .company-values-feature {
+                border-top: 0;
+            }
+            body.compact-landing #company-values .company-values-feature:not(:nth-child(3n + 1)) {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            body.compact-landing #company-values .company-values-feature:nth-child(n + 4) {
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (min-width: 640px) {
+            body.compact-landing #company-values {
+                width: calc(100% + 4rem);
+                margin-left: -2rem;
+            }
+        }
+        @media (max-width: 639px) {
+            body.compact-landing #company-values .company-values-content {
+                min-height: 0;
+                gap: 2rem;
+                padding: 5rem 1rem 2rem;
+            }
+        }
+        body.compact-landing #empresa > .max-w-7xl > #politica-seguridad {
+            border: 0;
+            background: var(--mo-surface);
+        }
+        body.compact-landing #politica-seguridad > div:last-child {
+            max-width: none;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            color: var(--mo-muted);
+            letter-spacing: normal;
+            word-spacing: normal;
+        }
+        body.compact-landing #politica-seguridad > div:last-child p {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            text-wrap: pretty;
+        }
+        body.compact-landing #servicios-especializados {
+            background: var(--mo-surface-soft);
+        }
+        body.compact-landing #servicios-especializados .tilt-card {
+            border-color: var(--mo-border);
+            border-radius: 0.9rem;
+            background: var(--mo-surface);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+        }
+        body.compact-landing #servicios-especializados .tilt-card > img,
+        body.compact-landing #servicios-especializados .tilt-card > .grid:first-child {
+            height: 17rem;
+        }
+        body.compact-landing #servicios-especializados .electric-service-image {
+            object-position: center 32%;
+        }
+        body.compact-landing #servicios-especializados .service-summary {
+            margin-top: 0.6rem;
+            color: var(--mo-muted);
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+        body.compact-landing #servicios-especializados .tilt-card ul {
+            color: var(--mo-muted);
+        }
+        body.compact-landing #fuerza-laboral {
+            overflow: hidden;
+            background: var(--mo-navy);
+        }
+        body.compact-landing #fuerza-laboral .workforce-content {
+            display: flex;
+            min-height: 640px;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 7rem clamp(1.25rem, 3vw, 2rem) 2rem;
+        }
+        body.compact-landing #fuerza-laboral .workforce-shade {
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(8, 10, 13, 0.84) 0%, rgba(8, 10, 13, 0.64) 54%, rgba(8, 10, 13, 0.36) 100%);
+        }
+        body.compact-landing #fuerza-laboral .workforce-bottom-shade {
+            z-index: 1;
+            background: linear-gradient(0deg, rgba(11, 21, 36, 0.88), transparent 62%);
+        }
+        body.compact-landing #fuerza-laboral .workforce-features {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(11, 21, 36, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        body.compact-landing #fuerza-laboral .workforce-feature {
+            padding: 1.25rem;
+        }
+        body.compact-landing #fuerza-laboral .workforce-feature + .workforce-feature {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            body.compact-landing #fuerza-laboral .workforce-feature + .workforce-feature {
+                border-top: 0;
+            }
+            body.compact-landing #fuerza-laboral .workforce-feature:nth-child(even) {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            body.compact-landing #fuerza-laboral .workforce-feature:nth-child(n + 3) {
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (min-width: 1024px) {
+            body.compact-landing #fuerza-laboral .workforce-feature + .workforce-feature {
+                border-top: 0;
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (max-width: 639px) {
+            body.compact-landing #fuerza-laboral .workforce-content {
+                min-height: 0;
+                padding: 5rem 1rem 2rem;
+            }
+        }
+        body.compact-landing #obras-destacadas {
+            border-top: 0;
+            background: var(--mo-navy);
+        }
+        body.compact-landing #obras-destacadas .capabilities-content {
+            display: flex;
+            min-height: 640px;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 8rem clamp(1.25rem, 3vw, 2rem) 2rem;
+        }
+        body.compact-landing #obras-destacadas .capabilities-shade {
+            z-index: 1;
+            background: linear-gradient(90deg, rgba(11, 21, 36, 0.94) 0%, rgba(11, 21, 36, 0.78) 52%, rgba(11, 21, 36, 0.48) 100%);
+        }
+        body.compact-landing #obras-destacadas .capabilities-bottom-shade {
+            z-index: 1;
+            background: linear-gradient(0deg, rgba(11, 21, 36, 0.76), transparent 58%);
+        }
+        body.compact-landing #obras-destacadas .capabilities-features {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(11, 21, 36, 0.78);
+            backdrop-filter: blur(8px);
+        }
+        body.compact-landing #obras-destacadas .capability-feature {
+            padding: 1.25rem;
+        }
+        body.compact-landing #obras-destacadas .capability-feature + .capability-feature {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            body.compact-landing #obras-destacadas .capability-feature + .capability-feature {
+                border-top: 0;
+            }
+            body.compact-landing #obras-destacadas .capability-feature:nth-child(even) {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            body.compact-landing #obras-destacadas .capability-feature:nth-child(n + 3) {
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (min-width: 1024px) {
+            body.compact-landing #obras-destacadas .capability-feature + .capability-feature {
+                border-top: 0;
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (max-width: 639px) {
+            body.compact-landing #obras-destacadas .capabilities-content {
+                min-height: 0;
+                padding: 5.5rem 1rem 2rem;
+            }
+        }
+        body.compact-landing #ubicacion {
+            background: var(--mo-surface-soft);
+        }
+        body.compact-landing #faq {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            background: var(--mo-surface);
+        }
+        body.compact-landing #faq > .max-w-7xl > .grid:first-child {
+            display: none;
+        }
+        body.compact-landing #faq #contacto {
+            width: min(100%, 1120px);
+            margin: 0 auto;
+            border-radius: 1rem;
+            border-color: rgba(var(--mo-cyan-rgb), 0.3);
+            background: linear-gradient(125deg, var(--mo-navy), #14243a);
+        }
+        body.compact-landing #contacto label,
+        body.compact-landing #contacto .text-steel-300 {
+            color: #cbd5e1;
+        }
+        body.compact-landing #contacto .text-steel-200 {
+            color: #e2e8f0;
+        }
+        body.compact-landing #faq .max-w-7xl {
+            gap: 0;
+        }
+        body.compact-landing footer .max-w-7xl > .grid > div:nth-child(2),
+        body.compact-landing footer .max-w-7xl > .grid > div:nth-child(3) {
+            display: none;
+        }
+        @media (max-width: 639px) {
+            body.compact-landing #inicio {
+                min-height: 100svh;
+            }
+            body.compact-landing .ipc-stage {
+                min-height: 11rem;
+            }
+            body.compact-landing #faq #contacto {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="compact-landing antialiased selection:bg-skybrand-400 selection:text-obsidian-950">
+
+    <header id="navbar" aria-label="Navegación principal">
+        <nav>
+            <a href="#inicio" aria-label="MULTIOBRAS, inicio">
+                <img src="assets/multiobras-logo.svg" alt="MULTIOBRAS" class="header-logo">
+            </a>
+            <div class="header-links">
+                <a href="#empresa" class="nav-link-cinema">Empresa</a>
+                <a href="#servicios-especializados" class="nav-link-cinema">Servicios</a>
+                <a href="#obras-destacadas" class="nav-link-cinema">Proyectos</a>
+            </div>
+            <a href="#contacto" class="header-cta">Hablemos de tu proyecto <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            <button type="button" id="mobile-menu-btn" class="mobile-nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <div id="mobile-menu" class="mobile-nav-panel hidden">
+                <a href="#empresa" class="mobile-link">Empresa</a>
+                <a href="#servicios-especializados" class="mobile-link">Servicios</a>
+                <a href="#obras-destacadas" class="mobile-link">Proyectos</a>
+                <a href="#contacto" class="mobile-link mobile-quote">Hablemos de tu proyecto</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Barra de progreso de scroll superior en Azul Cielo -->
+    <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-skybrand-500 via-skybrand-400 to-white z-[110]"></div>
+
+    <!-- =====================================================================
+         PRELOADER CINEMÁTICO INICIAL
+    ====================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian-950 flex flex-col items-center justify-center border-b border-skybrand-400/20">
+        <div class="flex flex-col items-center gap-5">
+            <div class="w-28 h-20 flex items-center justify-center">
+                <img src="assets/multiobras-logo.svg"
+                     alt="MULTIOBRAS"
+                     data-fallback-src="https://placehold.co/120x120/ffffff/05070a?text=M"
+                     class="w-full h-full object-contain">
+            </div>
+            <div class="w-48 h-[2px] bg-obsidian-800 rounded-full overflow-hidden">
+                <div id="preloader-bar" class="h-full bg-skybrand-400 w-full transition-all duration-500"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. HERO FULL-SCREEN EDITORIAL CON PARALLAX Y REVELADO LETRA POR LETRA
+    ====================================================================== -->
+    <section id="inicio" class="relative min-h-screen flex flex-col justify-between pt-12 pb-8 px-4 sm:px-8 overflow-hidden">
+        <!-- Imagen de fondo arquitectónica/industrial -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="assets/hero-bombeo-petrolero.webp"
+                 alt="Personal petrolero frente a una unidad de bombeo al atardecer"
+                 fetchpriority="high"
+                 decoding="async"
+                 data-fallback-src="assets/hero-multiobras-banner.webp"
+                 class="w-full h-full object-cover object-center opacity-100" id="hero-bg-img">
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/80 via-obsidian-950/45 to-obsidian-950"></div>
+        </div>
+
+        <!-- Titular editorial con enfoque en proyectos IPC -->
+        <div class="relative z-10 hero-copy">
+            <span class="hero-eyebrow hero-fade-el">Especialistas en proyectos IPC</span>
+            <h1 id="hero-headline" class="font-condensed font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-[5.75rem] text-white uppercase leading-[0.92] tracking-tight">
+                <span class="block overflow-hidden pb-1">
+                    <span class="hero-line block">INGENIERÍA QUE</span>
+                </span>
+                <span class="block overflow-hidden pb-2">
+                    <span class="hero-line block text-skybrand-400">MUEVE INDUSTRIAS.</span>
+                </span>
+            </h1>
+            <p class="hero-fade-el mt-6 text-steel-200 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-normal leading-relaxed">
+                Ingeniería, procura y construcción integradas para proyectos industriales y civiles.
+            </p>
+
+        </div>
+
+        <!-- Barra inferior de credenciales -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full pt-6 border-t border-white/10 hero-fade-el">
+            <div class="flex items-center justify-end">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                    <span class="uppercase tracking-widest">RIF J-40713527-9</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ipc-showcase" aria-label="Etapas de un proyecto IPC">
+        <article class="ipc-stage">
+            <img src="assets/ingenieria-planificacion.webp" alt="Planificación y desarrollo de ingeniería para proyectos industriales" loading="lazy" decoding="async">
+            <div class="ipc-stage-copy">
+                <span class="ipc-stage-number">01 / DEFINIR</span>
+                <h2 class="font-condensed font-extrabold text-white uppercase">Ingeniería</h2>
+                <p class="mt-2 max-w-sm text-sm text-steel-200">Planificación y diseño técnico para ejecutar con precisión.</p>
+            </div>
+        </article>
+        <article class="ipc-stage">
+            <img src="assets/procura-almacen.webp" alt="Inventario de materiales para procura industrial" loading="lazy" decoding="async">
+            <div class="ipc-stage-copy">
+                <span class="ipc-stage-number">02 / ABASTECER</span>
+                <h2 class="font-condensed font-extrabold text-white uppercase">Procura</h2>
+                <p class="mt-2 max-w-sm text-sm text-steel-200">Suministro coordinado de materiales, equipos y logística.</p>
+            </div>
+        </article>
+        <article class="ipc-stage">
+            <img src="assets/obra-armado-estructura-optimized.webp" alt="Trabajadores armando la estructura de acero de una obra de construcción" loading="lazy" decoding="async">
+            <div class="ipc-stage-copy">
+                <span class="ipc-stage-number">03 / EJECUTAR</span>
+                <h2 class="font-condensed font-extrabold text-white uppercase">Construcción</h2>
+                <p class="mt-2 max-w-sm text-sm text-steel-200">Gestión de obra, montaje y puesta en marcha en sitio.</p>
+            </div>
+        </article>
+    </section>
+
+    <section id="sectores" class="sector-band">
+        <div class="sector-band-inner">
+            <div class="sector-band-heading">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-600">Experiencia multisectorial</span>
+                    <h2 class="font-condensed font-extrabold uppercase">Sectores donde creamos valor</h2>
+                </div>
+                <p>Un mismo equipo para coordinar disciplinas, suministros y ejecución en industrias donde la calidad técnica y la continuidad operativa importan.</p>
+            </div>
+            <div class="sector-grid">
+                <article class="sector-item">
+                    <span>01 / ENERGÍA</span>
+                    <h3>Energético y petrolero</h3>
+                    <p>Ingeniería, montaje y soporte para operaciones del sector.</p>
+                </article>
+                <article class="sector-item">
+                    <span>02 / PROCESO</span>
+                    <h3>Petroquímico</h3>
+                    <p>Servicios y suministros para instalaciones industriales.</p>
+                </article>
+                <article class="sector-item">
+                    <span>03 / INDUSTRIA</span>
+                    <h3>Operaciones industriales</h3>
+                    <p>Soluciones integrales para proyectos y mantenimiento.</p>
+                </article>
+                <article class="sector-item">
+                    <span>04 / INFRAESTRUCTURA</span>
+                    <h3>Construcción civil</h3>
+                    <p>Obras, adecuaciones y desarrollo de infraestructura.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PERFIL CORPORATIVO, IDENTIDAD Y SEGURIDAD
+    ====================================================================== -->
+    <section id="empresa" class="relative py-24 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10 blueprint-grid">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 block mb-2 scroll-fade">Sobre Multiobras</span>
+                    <h2 class="font-condensed font-extrabold text-5xl sm:text-6xl text-white uppercase tracking-tight leading-[0.9] scroll-fade">
+                        Quiénes <span class="text-skybrand-400">somos</span>
+                    </h2>
+                    <p class="mt-4 text-steel-200 text-base sm:text-lg leading-relaxed scroll-fade">
+                        Constructora Multiobras C.A. es especialista en proyectos de Ingeniería, Procura y Construcción (IPC) para los sectores energético, petrolero y petroquímico, con alcance nacional e internacional. Se distingue por su compromiso con la innovación y la mejora continua para responder a las necesidades de sus clientes. También desarrolla equipos estratégicos para la industria a partir de contenedores, acondicionados por personal altamente capacitado, que contribuyen a optimizar los procesos y resultados de las operaciones industriales.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 scroll-scale">
+                    <div class="depth-frame h-64 sm:h-80 rounded-3xl border border-white/15 shadow-2xl">
+                        <img src="assets/quienes-somos-flota.webp"
+                             alt="Flota de vehículos de Multiobras en su sede"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-5 left-5 text-xs font-bold uppercase tracking-widest text-white">Ingeniería y construcción</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12 stagger-cards">
+                <article class="stagger-item glass-dark rounded-3xl p-7 sm:p-9 border border-white/10 h-full">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400">Nuestro propósito</span>
+                    <h3 class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase mt-2">Misión</h3>
+                    <p class="mt-4 text-sm sm:text-base text-steel-200 leading-relaxed">
+                        Ser una organización líder en el desarrollo de proyectos industriales y civiles con construcciones vanguardistas. Nos destacamos por el diseño innovador, la ingeniería de primer nivel y la entrega de servicios excepcionales. Nos comprometemos a brindar suministros de materiales y maquinarias de calidad, respaldando a la industria con obras duraderas que impulsen el crecimiento económico del país en armonía con el medio ambiente.
+                    </p>
+                </article>
+                <article class="stagger-item glass-dark rounded-3xl p-7 sm:p-9 border border-white/10 h-full">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400">Nuestro horizonte</span>
+                    <h3 class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase mt-2">Visión</h3>
+                    <p class="mt-4 text-sm sm:text-base text-steel-200 leading-relaxed">
+                        Ser líderes en calidad y eficiencia en cada obra y servicio que realizamos. Nos esforzamos por superar las expectativas de nuestros clientes y ser reconocidos como referencia nacional en ingeniería y construcción.
+                    </p>
+                </article>
+            </div>
+
+        </div>
+
+        <section id="company-values" class="relative isolate mt-8" aria-labelledby="company-values-title">
+            <img src="assets/valores-equipo-planificacion.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center">
+            <div class="company-values-shade absolute inset-0"></div>
+            <div class="company-values-bottom-shade absolute inset-0"></div>
+            <div class="company-values-content relative z-10 max-w-7xl mx-auto">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">La brújula de nuestro trabajo</span>
+                    <h3 id="company-values-title" class="font-condensed font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight mt-3 leading-[0.98] scroll-fade">Nuestros valores</h3>
+                    <p class="mt-5 max-w-2xl text-sm sm:text-base lg:text-lg text-steel-200 leading-relaxed scroll-fade">Principios que guían cada proyecto y relación.</p>
+                </div>
+                <ul class="company-values-features grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-xl overflow-hidden scroll-fade">
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Excelencia</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Buscamos calidad y mejora continua en cada proyecto.</p>
+                    </li>
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Ética</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Actuamos con integridad, transparencia y respeto.</p>
+                    </li>
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Pasión</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Ponemos dedicación y vocación de servicio en cada reto.</p>
+                    </li>
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Respeto</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Valoramos a las personas, sus ideas y su trabajo.</p>
+                    </li>
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Compromiso</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Cumplimos los acuerdos y objetivos de cada proyecto.</p>
+                    </li>
+                    <li class="company-values-feature">
+                        <h4 class="flex items-center gap-3 font-condensed text-lg font-bold text-white uppercase"><span class="company-value-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>Responsabilidad</h4>
+                        <p class="mt-2 text-sm text-steel-200 leading-relaxed">Trabajamos con seguridad y respondemos por nuestras decisiones.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto">
+            <div id="politica-seguridad" class="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-obsidian-950/80 scroll-fade">
+                <div class="relative h-64 sm:h-80 border-b border-white/10">
+                    <img src="assets/seguridad-ambiente.jpg"
+                         alt="Trabajadores aplicando medidas de seguridad en una obra"
+                         loading="lazy"
+                         decoding="async"
+                         class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/95 via-obsidian-950/25 to-transparent"></div>
+                    <h3 class="absolute bottom-0 left-0 px-7 py-6 font-condensed font-extrabold text-4xl text-skybrand-300 uppercase sm:px-9 sm:text-5xl">
+                        Política de seguridad y ambiente
+                    </h3>
+                </div>
+                <div class="px-7 py-7 text-sm leading-relaxed text-steel-200 sm:px-9 sm:text-base">
+                    <p>La organización considera a sus trabajadores como activos valiosos para alcanzar sus objetivos. En consecuencia, se asegura el derecho al trabajo y la salud en un ambiente seguro y responsable. Se cumplen con los marcos legales y estandarizaciones internacionales para la seguridad, salud y medio ambiente en el trabajo. Además, se identifican, previenen y disminuyen los factores de riesgo para eliminar incidentes, accidentes, enfermedades ocupacionales y daño ambiental, dentro de las normas técnicas y compromisos y responsabilidades respecto a las operaciones. Se trabaja continuamente para la gestión preventiva y garantizar el cumplimiento de los reglamentos. Multiobras C.A. se compromete a orientar a su personal, colaboradores y comunidad en general, y a cumplir, implementar y actualizar sus políticas.</p>
+                </div>
+            </div>
+
+            <div id="strategic-partners" class="mt-8 rounded-3xl border border-white/10 bg-obsidian-950/80 p-7 sm:p-9 scroll-fade">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400">Aliados comerciales</span>
+                        <h3 class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase mt-1">Strategic Partners</h3>
+                    </div>
+                    <p class="text-sm text-steel-400">Alianzas que fortalecen nuestras soluciones industriales.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <a href="https://cambelt.com/" target="_blank" rel="noopener noreferrer"
+                       aria-label="Visitar Cambelt"
+                       class="group flex h-36 sm:h-40 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-8 transition duration-300 hover:border-skybrand-400/50 hover:bg-white/[0.07]">
+                        <img src="assets/cambelt-logo.png"
+                             alt="Cambelt"
+                             loading="lazy"
+                             decoding="async"
+                             class="max-h-16 w-full max-w-[240px] object-contain transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <a href="https://sabik.com/es/" target="_blank" rel="noopener noreferrer"
+                       aria-label="Visitar Sabik Marine"
+                       class="group flex h-36 sm:h-40 items-center justify-center rounded-2xl border border-white/10 bg-white px-8 transition duration-300 hover:border-skybrand-400/50 hover:bg-steel-100">
+                        <img src="assets/sabik-marine-logo.png"
+                             alt="Sabik Marine"
+                             loading="lazy"
+                             decoding="async"
+                             class="max-h-16 w-full max-w-[240px] object-contain transition duration-300 group-hover:scale-[1.03]">
+                    </a>
+                    <div class="group flex h-36 sm:h-40 items-center justify-center rounded-2xl border border-white/10 bg-white px-8">
+                        <img src="assets/skf-logo.webp"
+                             alt="SKF"
+                             loading="lazy"
+                             decoding="async"
+                             class="max-h-16 w-full max-w-[240px] object-contain">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fuerza-laboral" class="relative isolate">
+        <img src="assets/obra-infraestructura.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center">
+        <div class="workforce-shade absolute inset-0"></div>
+        <div class="workforce-bottom-shade absolute inset-0"></div>
+        <div class="workforce-content relative z-10 max-w-7xl mx-auto">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">Talento especializado</span>
+                <h2 class="font-condensed font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight mt-3 leading-[0.98] scroll-fade">
+                    Fuerza laboral especializada
+                </h2>
+                <p class="mt-5 max-w-2xl text-sm sm:text-base lg:text-lg text-steel-200 leading-relaxed scroll-fade">
+                    El compromiso de nuestra organización con sus trabajadores y el medio ambiente es fundamental para el éxito y la sostenibilidad de cada proyecto.
+                </p>
+            </div>
+            <div class="workforce-features grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-xl overflow-hidden scroll-fade">
+                <article class="workforce-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Construcción y acabados</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Pintores y obreros para obra civil, adecuaciones e infraestructura.</p>
+                </article>
+                <article class="workforce-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Electricidad y mecánica</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Electricistas, mecánicos y técnicos en refrigeración industrial.</p>
+                </article>
+                <article class="workforce-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Montaje especializado</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Aisladores, soldadores, técnicos de torque, fabricadores y andamieros.</p>
+                </article>
+                <article class="workforce-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Operaciones y logística</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Choferes y operadores de maquinarias para el trabajo en campo.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICIOS ESPECIALIZADOS Y EXPERIENCIA
+    ====================================================================== -->
+    <section id="servicios-especializados" class="relative py-24 px-4 sm:px-8 bg-obsidian-950 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400">Soluciones para cada etapa</span>
+                <h2 class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight mt-2 leading-none">Nuestros servicios</h2>
+                <p class="text-sm sm:text-base text-steel-400 mt-4 leading-relaxed">Un equipo integral para llevar cada proyecto desde la planificación hasta la ejecución en campo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article class="tilt-card glass-dark rounded-3xl overflow-hidden border border-white/10">
+                    <div class="grid h-48 grid-cols-2 grid-rows-2 gap-1">
+                        <img src="assets/obra-civil-ambiente.webp" alt="Vista de un espacio interior en proceso de adecuación" loading="lazy" decoding="async" class="row-span-2 h-full w-full object-cover">
+                        <img src="assets/obra-civil-acabados.webp" alt="Trabajos de acabado interior" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <img src="assets/obra-civil-cielos.webp" alt="Trabajos interiores de construcción civil" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-condensed font-extrabold text-3xl text-skybrand-400 uppercase">Trabajos civiles</h3>
+                        <p class="service-summary">Construcción, mantenimiento y adecuación de espacios e infraestructura.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-steel-200 leading-relaxed list-disc pl-5">
+                            <li>Aislamiento térmico.</li>
+                            <li>Construcción civil en general.</li>
+                            <li>Instalación de estructuras metálicas.</li>
+                            <li>Mantenimiento mayor, menor, preventivo y correctivo en la industria.</li>
+                            <li>Andamios.</li>
+                            <li>Pintura y acondicionamiento de áreas, tuberías y equipos.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="tilt-card glass-dark rounded-3xl overflow-hidden border border-white/10">
+                    <img src="assets/maniobra-equipo-industrial.jpeg" alt="Maniobra de izaje de equipos con camión grúa" loading="lazy" decoding="async" class="h-48 w-full object-cover">
+                    <div class="p-6">
+                        <h3 class="font-condensed font-extrabold text-3xl text-skybrand-400 uppercase">Trabajo mecánico</h3>
+                        <p class="service-summary">Fabricación, instalación y mantenimiento de sistemas y equipos mecánicos.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-steel-200 leading-relaxed list-disc pl-5">
+                            <li>Diseño y fabricación de centrales de herramientas equipadas, oficinas y comedores utilizando contenedores desincorporados.</li>
+                            <li>Fabricación y montaje de estructuras metálicas.</li>
+                            <li>Prefabricación e instalación de tuberías.</li>
+                            <li>Instalación, reemplazo, mantenimiento y calibración de válvulas mecánicas.</li>
+                            <li>Torque hidráulico y mecánico.</li>
+                            <li>Limpieza con agua a presión.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="tilt-card glass-dark rounded-3xl overflow-hidden border border-white/10">
+                    <img src="assets/electricidad-montaje-transformador.jpeg" alt="Técnico trabajando en un transformador eléctrico en altura" loading="lazy" decoding="async" class="electric-service-image h-48 w-full object-cover">
+                    <div class="p-6">
+                        <h3 class="font-condensed font-extrabold text-3xl text-skybrand-400 uppercase">Electricidad e instrumentos</h3>
+                        <p class="service-summary">Instalación, mantenimiento y suministro para sistemas eléctricos e instrumentación.</p>
+                        <ul class="mt-4 space-y-2 text-sm text-steel-200 leading-relaxed list-disc pl-5">
+                            <li>Reemplazo e instalación de luminarias.</li>
+                            <li>Mantenimiento preventivo y predictivo de líneas eléctricas.</li>
+                            <li>Montaje y mantenimiento de equipos eléctricos.</li>
+                            <li>Instalación y mantenimiento de equipos industriales.</li>
+                            <li>Instalación y mantenimiento de equipos de instrumentación.</li>
+                            <li>Suministro de equipos eléctricos.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div id="servicios-logistica" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8 rounded-3xl border border-white/10 bg-obsidian-900 p-6 sm:p-9">
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400">Apoyo logístico</span>
+                    <h3 class="font-condensed font-extrabold text-3xl sm:text-4xl text-white uppercase mt-2">Transporte y alquiler de equipos y vehículos</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 mt-5 text-sm text-steel-200">
+                        <li><i class="fa-solid fa-arrow-right text-skybrand-400 mr-2"></i>Transporte pesado y liviano.</li>
+                        <li><i class="fa-solid fa-arrow-right text-skybrand-400 mr-2"></i>Alquiler de maquinarias.</li>
+                        <li><i class="fa-solid fa-arrow-right text-skybrand-400 mr-2"></i>Alquiler de ambulancias.</li>
+                        <li><i class="fa-solid fa-arrow-right text-skybrand-400 mr-2"></i>Alquiler de vehículos, con o sin chofer.</li>
+                        <li class="sm:col-span-2"><i class="fa-solid fa-arrow-right text-skybrand-400 mr-2"></i>Movilización de equipos y maquinarias.</li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-5 depth-frame h-56 sm:h-64 rounded-2xl border border-white/10">
+                    <img src="assets/transporte-alquiler-vehiculos.jpeg" alt="Vehículos de Multiobras en una zona de trabajo industrial" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cintas-azufre-previa" aria-labelledby="cintas-azufre-previa-title" class="relative py-20 sm:py-24 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 lg:col-start-1 lg:order-1">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-300">Experiencia en la industria petrolera</span>
+                    <h2 id="cintas-azufre-previa-title" class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight mt-3">Trabajo en conjunto con nuestro partner Cambelt</h2>
+                    <p class="mt-5 text-sm sm:text-base text-steel-200 leading-relaxed">
+                        Trabajamos en conjunto con nuestro partner Cambelt, en Estados Unidos, para la fabricación e importación de cintas transportadoras de azufre. Esta colaboración nos permite ofrecer equipos especializados y soluciones para las necesidades de la industria petrolera.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:col-span-7 lg:col-start-6 lg:order-2">
+                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-obsidian-950">
+                        <img src="assets/cambelt-fabricacion-equipo.jpeg" alt="Equipo transportador en proceso de fabricación en las instalaciones de Cambelt" loading="lazy" decoding="async" class="h-56 sm:h-64 w-full object-cover">
+                        <figcaption class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-steel-200">Fabricación de equipos · Cambelt</figcaption>
+                    </figure>
+                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-obsidian-950">
+                        <img src="assets/cambelt-banda-transportadora.jpeg" alt="Banda transportadora con perfiles elevados para carga de material" loading="lazy" decoding="async" class="h-56 sm:h-64 w-full object-cover">
+                        <figcaption class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-steel-200">Bandas transportadoras · Cambelt</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cintas-azufre" aria-labelledby="cintas-azufre-title" class="relative py-20 sm:py-24 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 lg:col-start-8 lg:order-2">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-300">Experiencia en la industria petrolera</span>
+                    <h2 id="cintas-azufre-title" class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight mt-3">Cintas transportadoras de azufre</h2>
+                    <p class="mt-5 text-sm sm:text-base text-steel-200 leading-relaxed">
+                        Fabricación e importación de cintas transportadoras de azufre junto a nuestro partner Cambelt, en Estados Unidos. Esta sección muestra el proceso de fabricación y los equipos transportadores en sus instalaciones.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:col-span-7 lg:col-start-1 lg:order-1">
+                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-obsidian-950">
+                        <img src="assets/cambelt-fabrica-cintas.webp" alt="Cinta transportadora en las instalaciones de Cambelt en Estados Unidos" loading="lazy" decoding="async" class="h-56 sm:h-64 w-full object-cover">
+                        <figcaption class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-steel-200">Fabricación · Estados Unidos</figcaption>
+                    </figure>
+                    <figure class="overflow-hidden rounded-2xl border border-white/10 bg-obsidian-950">
+                        <img src="assets/cintas-transportadoras-cambelt-nueva.jpeg" alt="Cinta transportadora azul en fabricación dentro de las instalaciones de Cambelt" loading="lazy" decoding="async" class="h-56 sm:h-64 w-full object-cover">
+                        <figcaption class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-steel-200">Fabricación de cintas · Cambelt</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. OBRAS DESTACADAS (GRID 4 COLUMNAS CON FICHA TÉCNICA MODAL)
+    ====================================================================== -->
+    <section id="obras-destacadas" class="relative isolate overflow-hidden bg-obsidian-950">
+        <img src="assets/obra-multiobras-campo.jpeg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-center">
+        <div class="capabilities-shade absolute inset-0"></div>
+        <div class="capabilities-bottom-shade absolute inset-0"></div>
+        <div class="capabilities-content relative z-10 max-w-7xl mx-auto px-4 py-20 sm:px-8 sm:py-24">
+            <div class="max-w-3xl">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">Soluciones integrales</span>
+                <h2 class="font-condensed font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight mt-3 leading-[0.98] scroll-fade">
+                    Ingeniería, procura y construcción para proyectos de alto impacto
+                </h2>
+                <p class="mt-5 max-w-2xl text-sm sm:text-base lg:text-lg text-steel-200 leading-relaxed scroll-fade">
+                    Acompañamos cada proyecto desde la planificación hasta su ejecución, integrando especialistas, suministros y trabajo en campo con foco en calidad, seguridad y continuidad operativa.
+                </p>
+            </div>
+            <div class="capabilities-features grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-xl overflow-hidden scroll-fade">
+                <article class="capability-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Ingeniería aplicada</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Planificación y diseño técnico alineados con los objetivos de cada proyecto.</p>
+                </article>
+                <article class="capability-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Procura estratégica</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Suministro coordinado de materiales, equipos y recursos para cada etapa.</p>
+                </article>
+                <article class="capability-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Ejecución en campo</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Construcción, montaje y supervisión con equipos especializados.</p>
+                </article>
+                <article class="capability-feature">
+                    <h3 class="font-condensed text-lg font-bold text-white uppercase">Calidad y seguridad</h3>
+                    <p class="mt-2 text-sm text-steel-200 leading-relaxed">Control, prevención y cumplimiento en cada fase del proyecto.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. OBRAS EN PROCESO Y OBRAS TERMINADAS (LISTADO INTERACTIVO CON PREVIEW)
+    ====================================================================== -->
+    <section id="portafolio-lista" class="relative py-24 px-4 sm:px-8 bg-obsidian-950 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/15">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 block mb-1 scroll-fade">Registro Operativo</span>
+                    <h2 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight leading-none">
+                        Obras en proceso y obras terminadas
+                    </h2>
+                </div>
+
+                <!-- Pestañas En Proceso / Terminadas -->
+                <div class="inline-flex p-1 rounded-xl glass-dark border border-white/10 self-start sm:self-auto scroll-fade">
+                    <button type="button" id="btn-status-proceso" data-action="work-status" data-status="proceso" aria-pressed="true" class="px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-skybrand-400 text-obsidian-950 transition-all">
+                        En Proceso
+                    </button>
+                    <button type="button" id="btn-status-terminadas" data-action="work-status" data-status="terminadas" aria-pressed="false" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-steel-300 hover:text-white transition-all">
+                        Terminadas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de filas interactivas -->
+            <div id="works-list-container" class="divide-y divide-white/10 mt-2">
+                <!-- Generado dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Tarjeta Flotante de Vista Previa -->
+        <div id="floating-preview" class="hidden lg:block fixed z-40 w-64 h-44 rounded-2xl overflow-hidden border-2 border-skybrand-400 shadow-2xl opacity-0 scale-90">
+            <img id="floating-preview-img" src="" alt="Vista previa de obra" data-fallback-src="https://placehold.co/800x600/0b0f17/38bdf8?text=OBRA+MULTIOBRAS" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+            <span id="floating-preview-badge" class="absolute bottom-2.5 left-3 right-3 text-[11px] font-bold text-white truncate"></span>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INDICADORES DE CAPACIDAD Y TESTIMONIOS DE CLIENTES
+    ====================================================================== -->
+    <section id="capacidad" class="relative py-24 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto space-y-20">
+            
+            <!-- Bloque A: Métricas y Gráficos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-skybrand-400/15 border border-skybrand-400/30 text-skybrand-400 text-xs font-bold uppercase tracking-widest scroll-fade">
+                        Control y Rendimiento IPC
+                    </span>
+                    <h2 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight leading-none">
+                        Capacidad técnica respaldada por <span class="text-skybrand-400">resultados medibles</span>
+                    </h2>
+                    <p class="text-steel-400 text-sm sm:text-base leading-relaxed scroll-fade">
+                        Articulamos ingeniería, procura y ejecución en campo con trazabilidad del 100%, protocolos HSE de cero accidentes y cumplimiento estricto de cronogramas críticos.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 pt-2 scroll-fade">
+                        <div class="glass-dark p-4 rounded-2xl border border-white/10">
+                            <p class="font-condensed font-extrabold text-3xl text-white"><span class="counter-num" data-target="100">100</span><span class="text-skybrand-400">%</span></p>
+                            <p class="text-[11px] text-steel-400 mt-1">Trazabilidad MTR</p>
+                        </div>
+                        <div class="glass-dark p-4 rounded-2xl border border-white/10">
+                            <p class="font-condensed font-extrabold text-3xl text-white"><span class="counter-num" data-target="98">98</span><span class="text-skybrand-400">%</span></p>
+                            <p class="text-[11px] text-steel-400 mt-1">Hitos a Tiempo</p>
+                        </div>
+                        <div class="glass-dark p-4 rounded-2xl border border-white/10">
+                            <p class="font-condensed font-extrabold text-3xl text-white"><span class="counter-num" data-target="24">24</span><span class="text-skybrand-400">/7</span></p>
+                            <p class="text-[11px] text-steel-400 mt-1">Soporte en Planta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6 scroll-scale">
+                    <div class="glass-dark rounded-3xl p-6 border border-white/10">
+                        <h3 class="font-display font-bold text-white text-base">Índice de Cumplimiento IPC</h3>
+                        <p class="text-xs text-steel-400 mb-4">Efectividad por unidad operativa</p>
+                        <div class="relative h-52 w-full">
+                            <canvas id="efficiencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-dark rounded-3xl p-6 border border-white/10">
+                        <h3 class="font-display font-bold text-white text-base">Distribución de Portafolio</h3>
+                        <p class="text-xs text-steel-400 mb-4">Participación por sector atendido</p>
+                        <div class="relative h-52 w-full">
+                            <canvas id="sectorsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque B: Testimonios -->
+            <div class="pt-8 border-t border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">Respaldo Corporativo</span>
+                        <h2 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight mt-2 leading-none">
+                            Lo que dicen nuestros clientes
+                        </h2>
+                        <div class="flex items-center gap-2 mt-2 text-xs text-steel-300 scroll-fade">
+                            <div class="flex text-skybrand-400 gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="font-bold text-white">5.0</span>
+                            <span class="text-steel-400">• Evaluación promedio en auditorías de cierre de obra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-cards">
+                    <div class="stagger-item tilt-card glass-dark rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-skybrand-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-steel-200 leading-relaxed">
+                                "Trabajar con Multiobras en la adecuación mecánica de nuestra estación de flujo fue garantía de orden y seguridad. Cumplieron cada prueba hidrostática antes del plazo."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-display font-bold text-white text-sm">Ing. Roberto Salazar</p>
+                                <p class="text-[11px] text-steel-400 uppercase tracking-wider">Gerente de Operaciones • Sector Petrolero</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-lg bg-skybrand-400/15 text-skybrand-400 flex items-center justify-center text-xs font-bold">RS</span>
+                        </div>
+                    </div>
+
+                    <div class="stagger-item tilt-card glass-dark rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-skybrand-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-steel-200 leading-relaxed">
+                                "Su división de procura resolvió el suministro de válvulas y tuberías API con todos sus certificados de calidad MTR en tiempo récord para nuestra parada de planta."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-display font-bold text-white text-sm">Lic. Mariana Villalobos</p>
+                                <p class="text-[11px] text-steel-400 uppercase tracking-wider">Directora de Cadena de Suministro</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-lg bg-skybrand-400/15 text-skybrand-400 flex items-center justify-center text-xs font-bold">MV</span>
+                        </div>
+                    </div>
+
+                    <div class="stagger-item tilt-card glass-dark rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-skybrand-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-steel-200 leading-relaxed">
+                                "Construyeron nuestro centro logístico y nave industrial de 3.200 m² con una precisión estructural impecable y excelente comunicación en cada avance semanal."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-display font-bold text-white text-sm">Arq. Carlos Mendoza</p>
+                                <p class="text-[11px] text-steel-400 uppercase tracking-wider">Director de Infraestructura Corporativa</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-lg bg-skybrand-400/15 text-skybrand-400 flex items-center justify-center text-xs font-bold">CM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECCIÓN PANORÁMICA DE UBICACIÓN Y COBERTURA
+    ====================================================================== -->
+    <section id="ubicacion" class="relative bg-obsidian-950 border-t border-white/10 overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center px-4 py-16 sm:px-8 sm:py-20">
+            <div class="lg:col-span-7 space-y-5">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span>Sede y Zona de Cobertura</span>
+                </span>
+                <h2 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase leading-[0.95]">
+                    Soluciones industriales desde Barcelona para todo el país.
+                </h2>
+                <p class="location-description text-steel-200 text-base sm:text-lg max-w-xl leading-relaxed scroll-fade">
+                    Nuestra sede está ubicada en Centro Empresarial Vidoño, Barcelona, Estado Anzoátegui, con capacidad logística para suministros, equipos, vehículos y servicios de construcción a nivel nacional.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3 scroll-fade">
+                    <a href="#contacto" class="magnetic-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-skybrand-400 hover:bg-skybrand-300 text-obsidian-950 font-extrabold text-sm transition-colors shadow-lg shadow-skybrand-400/20">
+                        <span>Agendar Visita Técnica</span>
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Flotante de Ubicación Interactiva -->
+            <div class="lg:col-span-5 flex lg:justify-end scroll-scale">
+                <div class="tilt-card w-full max-w-sm rounded-2xl overflow-hidden bg-white text-obsidian-950 shadow-2xl border border-white/20">
+                    <div class="relative h-48 bg-slate-200 overflow-hidden blueprint-grid">
+                        <div class="absolute inset-0 bg-gradient-to-br from-skybrand-300/30 via-slate-100 to-slate-300"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 400 200" fill="none">
+                            <path d="M-20 140 Q 150 110 420 60" stroke="#0284c7" stroke-width="6"/>
+                            <path d="M120 -10 L 210 210" stroke="#64748b" stroke-width="4"/>
+                            <path d="M260 -10 L 310 210" stroke="#94a3b8" stroke-width="3"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="px-3 py-1 rounded-lg bg-obsidian-950 text-white text-xs font-extrabold shadow-lg mb-1">
+                                Sede Central MULTIOBRAS
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-skybrand-500 text-white flex items-center justify-center shadow-xl ring-4 ring-skybrand-400/40">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Av+Argimiro+Gavaldon+Centro+Empresarial+Vidono+Barcelona+Anzoategui+Venezuela" target="_blank" rel="noopener noreferrer" class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 hover:bg-white text-[11px] font-bold text-skybrand-600 shadow flex items-center gap-1.5 transition-colors">
+                            <span>Abrir en Maps</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                    <div class="p-4 bg-white">
+                        <p class="font-display font-extrabold text-obsidian-950 text-sm">Sede Principal MULTIOBRAS</p>
+                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Av. Argimiro Gavaldon, antigua vía Alterna, Centro Empresarial Vidoño, local E, planta baja, Barcelona, Estado Anzoátegui.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. PREGUNTAS FRECUENTES + FORMULARIO DE CONTACTO DIRECTO
+    ====================================================================== -->
+    <section id="faq" class="relative py-24 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto space-y-24">
+
+            <!-- Preguntas Frecuentes -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skybrand-400 scroll-fade">Dudas Operativas</span>
+                    <h2 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase leading-none mt-2">
+                        PREGUNTAS FRECUENTES
+                    </h2>
+                    <p class="text-steel-400 text-sm mt-4 max-w-sm leading-relaxed scroll-fade">
+                        Resolvemos las consultas principales sobre nuestros procesos de licitación, procura de materiales y ejecución de obras civiles e industriales.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 space-y-3 stagger-cards" id="faq-container">
+                    <div class="stagger-item faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden" data-pinned="false">
+                        <button type="button" data-action="toggle-faq" aria-expanded="false" class="w-full p-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">¿Qué tipo de obras y proyectos ejecuta Multiobras?</span>
+                            <span class="faq-icon w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0 font-bold transition-transform">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <div class="faq-inner px-5 pb-5 text-sm text-steel-300 leading-relaxed border-t border-white/5 pt-3">
+                                Ejecutamos proyectos integrales de Ingeniería, Procura y Construcción (IPC) en dos grandes vertientes: el <strong>sector industrial y petrolero</strong> (oleoductos, montaje electromecánico, subestaciones y paradas de planta) y la <strong>construcción civil</strong> (galpones, edificaciones corporativas, vialidad y fundaciones especiales).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stagger-item faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden" data-pinned="false">
+                        <button type="button" data-action="toggle-faq" aria-expanded="false" class="w-full p-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">¿Realizan procura y suministro de materiales sin ejecución de obra?</span>
+                            <span class="faq-icon w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0 font-bold transition-transform">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <div class="faq-inner px-5 pb-5 text-sm text-steel-300 leading-relaxed border-t border-white/5 pt-3">
+                                Sí. Nuestra unidad de <strong>Procura Especializada</strong> abastece directamente a empresas industriales, petroleras y constructoras con tuberías, válvulas API/ASME, equipos de bombeo, material eléctrico antiexplosión y aceros estructurales con trazabilidad certificada.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stagger-item faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden" data-pinned="false">
+                        <button type="button" data-action="toggle-faq" aria-expanded="false" class="w-full p-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">¿En qué zonas geográficas tienen cobertura operativa?</span>
+                            <span class="faq-icon w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0 font-bold transition-transform">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <div class="faq-inner px-5 pb-5 text-sm text-steel-300 leading-relaxed border-t border-white/5 pt-3">
+                                Contamos con sede principal en Barcelona, Estado Anzoátegui, y capacidad logística para movilizar personal, maquinaria, vehículos y suministros a todo el territorio nacional.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stagger-item faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden" data-pinned="false">
+                        <button type="button" data-action="toggle-faq" aria-expanded="false" class="w-full p-5 text-left flex items-center justify-between gap-4">
+                            <span class="font-display font-bold text-white text-sm sm:text-base">¿Cómo solicito una cotización o participo en una licitación?</span>
+                            <span class="faq-icon w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center shrink-0 font-bold transition-transform">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="faq-content" hidden>
+                            <div class="faq-inner px-5 pb-5 text-sm text-steel-300 leading-relaxed border-t border-white/5 pt-3">
+                                Completa el formulario de requerimiento técnico justo debajo con los cómputos métricos, especificaciones o alcance de tu proyecto. Nuestro departamento de estimación de costos responderá en menos de 24 horas hábiles.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario Corporativo de Contacto y Licitaciones -->
+            <div id="contacto" class="scroll-scale glass-dark rounded-3xl p-6 sm:p-12 border border-skybrand-400/25 relative overflow-hidden">
+                <div class="absolute -top-28 -right-28 w-72 h-72 bg-skybrand-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-skybrand-400/15 text-skybrand-400 text-xs font-extrabold uppercase tracking-widest">
+                            Contacto Directo
+                        </span>
+                        <h3 class="split-title font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase leading-none">
+                            Cuéntanos tu proyecto. Coordinamos el resto.
+                        </h3>
+                        <p class="text-steel-300 text-sm leading-relaxed">
+                        Cuéntanos el alcance de tu proyecto y nuestro equipo te ayudará a evaluar la mejor solución.
+                        </p>
+                        <div class="space-y-2.5 pt-2 text-xs sm:text-sm text-steel-200">
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-skybrand-400"></i> <a href="tel:+584147857408" class="hover:text-skybrand-400">0414 7857408</a></p>
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-skybrand-400"></i> <a href="tel:+584248432247" class="hover:text-skybrand-400">0424 8432247</a></p>
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-skybrand-400"></i> Lunes a Viernes • 8:00 AM - 5:00 PM</p>
+                            <p>RIF J-40713527-9</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="quoteForm" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contactName" class="block text-[11px] font-bold uppercase tracking-wider text-steel-300 mb-1.5">Nombre y Cargo</label>
+                                    <input id="contactName" name="name" type="text" required autocomplete="name" placeholder="Ej. Ing. Carlos Mendoza" class="w-full px-4 py-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-white placeholder-steel-600 focus:outline-none focus:border-skybrand-400 text-sm">
+                                </div>
+                                <div>
+                                    <label for="contactCompany" class="block text-[11px] font-bold uppercase tracking-wider text-steel-300 mb-1.5">Empresa / Institución</label>
+                                    <input id="contactCompany" name="company" type="text" required autocomplete="organization" placeholder="Nombre de la empresa" class="w-full px-4 py-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-white placeholder-steel-600 focus:outline-none focus:border-skybrand-400 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contactEmail" class="block text-[11px] font-bold uppercase tracking-wider text-steel-300 mb-1.5">Correo Corporativo</label>
+                                    <input id="contactEmail" name="email" type="email" required autocomplete="email" placeholder="correo@empresa.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-white placeholder-steel-600 focus:outline-none focus:border-skybrand-400 text-sm">
+                                </div>
+                                <div>
+                                    <label for="formAreaSelect" class="block text-[11px] font-bold uppercase tracking-wider text-steel-300 mb-1.5">División Requerida</label>
+                                    <select id="formAreaSelect" name="area" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-white focus:outline-none focus:border-skybrand-400 text-sm">
+                                        <option value="Industrial y Petrolero">Sector Industrial y Petrolero</option>
+                                        <option value="Construcción Civil">Construcción Civil e Infraestructura</option>
+                                        <option value="Procura Especializada">Procura de Equipos y Materiales</option>
+                                        <option value="Alquiler de Equipos y Vehículos">Alquiler de Equipos y Vehículos</option>
+                                        <option value="Proyecto Integral IPC">Proyecto Integral Llave en Mano (IPC)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contactMessage" class="block text-[11px] font-bold uppercase tracking-wider text-steel-300 mb-1.5">Alcance Técnico o Requerimiento</label>
+                                <textarea id="contactMessage" name="message" rows="3" required placeholder="Describe brevemente la obra, ubicación o lista de materiales solicitados..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950/80 border border-white/10 text-white placeholder-steel-600 focus:outline-none focus:border-skybrand-400 text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="magnetic-btn w-full py-4 rounded-xl bg-skybrand-400 hover:bg-skybrand-300 text-obsidian-950 font-extrabold text-sm uppercase tracking-wider transition-colors duration-300 shadow-lg shadow-skybrand-400/25 flex items-center justify-center gap-2">
+                                <span>Enviar Solicitud Técnica</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+
+                        <div id="formSuccessMsg" class="hidden mt-4 p-4 rounded-xl bg-skybrand-400/15 border border-skybrand-400/40 text-skybrand-300 text-sm flex items-center gap-3" role="status" aria-live="polite">
+                            <i class="fa-solid fa-circle-check text-xl text-skybrand-400"></i>
+                            <div>
+                                <p id="formStatusHeading" class="font-bold text-white"></p>
+                                <p id="formStatusCopy" class="text-xs text-steel-300"></p>
+                                <a id="whatsappFallbackLink" class="hidden inline-flex mt-3 px-4 py-2 rounded-lg bg-skybrand-400 hover:bg-skybrand-300 text-obsidian-950 font-bold text-xs uppercase tracking-wide" target="_blank" rel="noopener noreferrer">
+                                    Continuar en WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FOOTER CORPORATIVO
+    ====================================================================== -->
+    <footer class="relative bg-[#0b1524] border-t border-white/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+                <div class="md:col-span-3 flex items-start">
+                    <a href="#inicio" aria-label="Ir al inicio" class="inline-flex items-center">
+                        <img src="assets/multiobras-logo.svg"
+                             alt="MULTIOBRAS"
+                             loading="lazy"
+                             decoding="async"
+                             class="footer-logo h-16 w-auto max-w-52 object-contain">
+                    </a>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.22em] text-white mb-4">La empresa</h3>
+                    <nav class="space-y-2.5 text-sm text-white/75" aria-label="Navegación principal del footer">
+                        <a href="#empresa" class="block hover:text-skybrand-400 transition-colors">Quiénes somos</a>
+                        <a href="#obras-destacadas" class="block hover:text-skybrand-400 transition-colors">Obras destacadas</a>
+                        <a href="#portafolio-lista" class="block hover:text-skybrand-400 transition-colors">Obras terminadas</a>
+                        <a href="#portafolio-lista" data-action="work-status-link" data-status="proceso" class="block hover:text-skybrand-400 transition-colors">Obras en proceso</a>
+                        <a href="#contacto" class="block hover:text-skybrand-400 transition-colors">Contacto</a>
+                    </nav>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.22em] text-white mb-4">Servicios</h3>
+                    <nav class="space-y-2.5 text-sm text-white/75" aria-label="Servicios del footer">
+                        <a href="#servicios-especializados" class="block hover:text-skybrand-400 transition-colors">Ingeniería y construcción</a>
+                        <a href="#servicios-especializados" class="block hover:text-skybrand-400 transition-colors">Trabajo mecánico</a>
+                        <a href="#servicios-especializados" class="block hover:text-skybrand-400 transition-colors">Suministros especializados</a>
+                        <a href="#politica-seguridad" class="block hover:text-skybrand-400 transition-colors">Seguridad y ambiente</a>
+                        <a href="#fuerza-laboral" class="block hover:text-skybrand-400 transition-colors">Fuerza laboral</a>
+                    </nav>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.22em] text-white mb-4">Información</h3>
+                    <div class="space-y-2.5 text-sm text-white/75">
+                        <p>0414 7857408 / 0424 8432247</p>
+                        <p>Centro Empresarial Vidoño, Barcelona</p>
+                        <p>RIF J-40713527-9</p>
+                        <a href="#contacto" class="inline-block pt-2 font-bold text-white hover:text-skybrand-400 transition-colors">Solicitar cotización</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/65">
+                <span>© 2026 MULTIOBRAS. Todos los derechos reservados.</span>
+                <a href="#inicio" aria-label="Volver arriba" class="w-9 h-9 rounded-lg border border-white/25 hover:border-skybrand-400 hover:text-skybrand-400 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DE FICHA TÉCNICA DE OBRA (AL HACER CLIC EN CUALQUIER PROYECTO)
+    ====================================================================== -->
+    <div id="project-modal" class="hidden fixed inset-0 z-[90] bg-obsidian-950/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6">
+        <div class="glass-dark max-w-2xl w-full rounded-3xl overflow-hidden border border-skybrand-400/35 shadow-2xl">
+            <div class="relative h-64 sm:h-72 bg-obsidian-900">
+                <img id="modal-img" src="" alt="Detalle de Obra" data-fallback-src="https://placehold.co/800x600/0b0f17/38bdf8?text=OBRA+MULTIOBRAS" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent"></div>
+                <button type="button" data-action="close-project-modal" aria-label="Cerrar ficha" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-obsidian-950/80 hover:bg-skybrand-400 text-white hover:text-obsidian-950 flex items-center justify-center border border-white/15 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modal-badge" class="px-3 py-1 rounded-md bg-skybrand-400 text-obsidian-950 text-xs font-extrabold uppercase tracking-wider"></span>
+                    <h3 id="modal-title" class="font-condensed font-extrabold text-3xl sm:text-4xl text-white uppercase mt-2"></h3>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap gap-4 text-xs text-steel-300 pb-4 border-b border-white/10">
+                    <span><i class="fa-solid fa-layer-group text-skybrand-400 mr-1.5"></i>Área: <strong id="modal-area"></strong></span>
+                    <span><i class="fa-solid fa-circle-check text-skybrand-400 mr-1.5"></i>Enfoque: <strong>Soluciones integrales</strong></span>
+                </div>
+                <p id="modal-desc" class="text-sm text-steel-200 leading-relaxed"></p>
+                <div class="pt-3 flex justify-end gap-3">
+                    <button type="button" data-action="close-project-modal" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-steel-200 text-xs font-bold uppercase tracking-wider">
+                        Cerrar
+                    </button>
+                    <a href="#contacto" data-action="close-project-modal" class="px-5 py-2.5 rounded-xl bg-skybrand-400 hover:bg-skybrand-300 text-obsidian-950 text-xs font-extrabold uppercase tracking-wider">
+                        Cotizar Obra Similar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT COMPLETO, AUTÓNOMO Y DE ALTO RENDIMIENTO
+    ====================================================================== -->
+    <script>
+        (() => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const whatsappNumber = '584147857408';
+        document.addEventListener('error', handleImageError, true);
+
+        // 1. Capacidades destacadas
+        const featuredProjects = [
+            {
+                id: 1,
+                category: "industrial",
+                badge: "Industrial y Petrolero",
+                title: "Montaje industrial y mantenimiento",
+                img: "assets/obra-montaje-industrial.webp",
+                desc: "Coordinamos montaje, adecuaciones y mantenimiento para instalaciones industriales, con atención a la seguridad y continuidad operativa."
+            },
+            {
+                id: 2,
+                category: "civil",
+                badge: "Construcción Civil",
+                title: "Infraestructura y obras civiles",
+                img: "assets/obra-estructura-metalica-real.webp",
+                desc: "Desarrollamos obras civiles y estructuras para proyectos industriales y de infraestructura."
+            },
+            {
+                id: 3,
+                category: "procura",
+                badge: "Procura Especializada",
+                title: "Procura y suministros industriales",
+                img: "assets/obra-suministros-industriales.webp",
+                desc: "Facilitamos el abastecimiento de equipos y materiales para acompañar cada etapa del proyecto."
+            }
+        ];
+
+        function createElement(tagName, className, text) {
+            const element = document.createElement(tagName);
+            if (className) element.className = className;
+            if (text !== undefined) element.textContent = text;
+            return element;
+        }
+
+        function createProjectCard(project) {
+            const card = createElement(
+                'article',
+                'project-card group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-skybrand-400 rounded-2xl overflow-hidden bg-obsidian-950 border border-white/10 hover:border-skybrand-400/50 transition-all duration-300 flex flex-col justify-between shadow-xl'
+            );
+            card.dataset.action = 'open-project';
+            card.dataset.projectId = String(project.id);
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Ver solución: ${project.title}`);
+            card.tabIndex = 0;
+
+            const imageFrame = createElement('div', 'relative h-56 overflow-hidden');
+            const image = createElement('img', 'w-full h-full object-cover');
+            image.src = project.img;
+            image.alt = project.title;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.dataset.fallbackSrc = `https://placehold.co/800x600/0b0f17/38bdf8?text=${encodeURIComponent(project.title)}`;
+            const gradient = createElement('div', 'absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent');
+            const badge = createElement('span', 'absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian-950/80 backdrop-blur-md border border-white/10 text-[10px] font-extrabold uppercase tracking-wider text-skybrand-400', project.badge);
+            const openIcon = createElement('span', 'absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md text-white group-hover:bg-skybrand-400 group-hover:text-obsidian-950 flex items-center justify-center transition-colors');
+            const icon = createElement('i', 'fa-solid fa-arrow-up-right-from-square text-xs');
+            icon.setAttribute('aria-hidden', 'true');
+            openIcon.appendChild(icon);
+            imageFrame.append(image, gradient, badge, openIcon);
+
+            const details = createElement('div', 'p-4');
+            const title = createElement('h3', 'font-display font-bold text-white text-base group-hover:text-skybrand-400 transition-colors', project.title);
+            const metadata = createElement('div', 'flex items-center justify-between text-xs text-steel-400 mt-1.5');
+            if (project.location) {
+                metadata.append(createElement('span', '', project.location));
+            }
+            if (project.year) {
+                metadata.append(createElement('span', 'font-mono text-steel-300 ml-auto', project.year));
+            }
+            if (project.location || project.year) {
+                details.append(title, metadata);
+            } else {
+                details.appendChild(title);
+            }
+            card.append(imageFrame, details);
+            return card;
+        }
+
+        function renderFeaturedGallery(filter = 'all') {
+            const grid = document.getElementById('featured-grid');
+            if (!grid) return;
+
+            const items = filter === 'all'
+                ? featuredProjects
+                : featuredProjects.filter(project => project.category === filter);
+            const fragment = document.createDocumentFragment();
+            items.forEach(project => fragment.appendChild(createProjectCard(project)));
+            grid.replaceChildren(fragment);
+        }
+
+        function filterGallery(cat, btnEl) {
+            document.querySelectorAll('.gal-filter').forEach(btn => {
+                btn.setAttribute('aria-pressed', btn === btnEl ? 'true' : 'false');
+                btn.classList.remove('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+                btn.classList.add('glass-dark', 'text-steel-200', 'font-bold');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('glass-dark', 'text-steel-200', 'font-bold');
+                btnEl.classList.add('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+            }
+            renderFeaturedGallery(cat);
+            if (window.gsap && !prefersReducedMotion) {
+                gsap.fromTo('#featured-grid .project-card',
+                    { opacity: 0, y: 24, scale: 0.97 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out' }
+                );
+            }
+        }
+
+        // Modal de detalle de obra
+        function openProjectModal(id) {
+            const proj = featuredProjects.find(p => p.id === id);
+            if (!proj) return;
+
+            const modalImage = document.getElementById('modal-img');
+            modalImage.src = proj.img;
+            modalImage.dataset.fallbackSrc = `https://placehold.co/800x600/0b0f17/38bdf8?text=${encodeURIComponent(proj.title)}`;
+            delete modalImage.dataset.fallbackApplied;
+            document.getElementById('modal-badge').textContent = proj.badge;
+            document.getElementById('modal-title').textContent = proj.title;
+            document.getElementById('modal-area').textContent = proj.badge;
+            document.getElementById('modal-desc').textContent = proj.desc;
+
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // 3. Listado de Obras en Proceso y Terminadas con Preview Flotante
+        const worksRegistry = {
+            proceso: [
+                {
+                    title: "Ampliación Patio de Tanques Sur",
+                    category: "Obra Industrial y Petrolera",
+                    location: "Maturín, Monagas",
+                    progress: 78,
+                    img: "assets/obra-montaje-subestacion.webp"
+                },
+                {
+                    title: "Centro Empresarial y Galpón Logístico",
+                    category: "Construcción Civil",
+                    location: "Zona Industrial, Monagas",
+                    progress: 64,
+                    img: "assets/obra-estructura-metalica-real.webp"
+                },
+                {
+                    title: "Procura de Válvulas y Bridas API 6D",
+                    category: "Procura Especializada",
+                    location: "Anaco, Anzoátegui",
+                    progress: 85,
+                    img: "assets/obra-fabricacion-componentes.webp"
+                },
+                {
+                    title: "Adecuación Eléctrica Planta Compresora",
+                    category: "Montaje Electromecánico",
+                    location: "Punta de Mata, Monagas",
+                    progress: 52,
+                    img: "assets/obra-montaje-electrico.webp"
+                }
+            ],
+            terminadas: [
+                {
+                    title: "Estación de Flujo Norte",
+                    category: "Obra Industrial y Petrolera",
+                    location: "Maturín, Monagas",
+                    year: "2025",
+                    img: "assets/obra-montaje-industrial.webp"
+                },
+                {
+                    title: "Complejo Logístico Oriente (3.200 m²)",
+                    category: "Construcción Civil",
+                    location: "Zona Industrial, Monagas",
+                    year: "2025",
+                    img: "assets/obra-estructura-metalica-real.webp"
+                },
+                {
+                    title: "Edificio Corporativo IPC Multiobras",
+                    category: "Construcción Civil",
+                    location: "Maturín, Monagas",
+                    year: "2024",
+                    img: "assets/obra-acabados-interiores.webp"
+                },
+                {
+                    title: "Sistema Contra Incendio Planta Industrial",
+                    category: "Procura y Montaje",
+                    location: "Barcelona, Anzoátegui",
+                    year: "2024",
+                    img: "assets/obra-suministros-industriales.webp"
+                }
+            ]
+        };
+
+        function switchWorkStatus(status) {
+            const btnProc = document.getElementById('btn-status-proceso');
+            const btnTerm = document.getElementById('btn-status-terminadas');
+            const isInProgress = status === 'proceso';
+
+            if (isInProgress) {
+                btnProc.classList.add('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+                btnProc.classList.remove('text-steel-300', 'font-bold');
+                btnTerm.classList.remove('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+                btnTerm.classList.add('text-steel-300', 'font-bold');
+            } else {
+                btnTerm.classList.add('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+                btnTerm.classList.remove('text-steel-300', 'font-bold');
+                btnProc.classList.remove('bg-skybrand-400', 'text-obsidian-950', 'font-extrabold');
+                btnProc.classList.add('text-steel-300', 'font-bold');
+            }
+
+            btnProc.setAttribute('aria-pressed', isInProgress ? 'true' : 'false');
+            btnTerm.setAttribute('aria-pressed', isInProgress ? 'false' : 'true');
+
+            const container = document.getElementById('works-list-container');
+            const list = worksRegistry[status];
+            if (!container || !list) return;
+
+            const fragment = document.createDocumentFragment();
+            list.forEach(item => {
+                const row = createElement('div', 'work-row py-6 px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer');
+                row.dataset.previewSrc = item.img;
+                row.dataset.previewTitle = item.title;
+
+                const description = createElement('div');
+                description.append(
+                    createElement('h3', 'work-title font-condensed font-extrabold text-2xl sm:text-3xl text-white uppercase tracking-wide transition-colors', item.title),
+                    createElement('p', 'text-xs text-steel-400 mt-1', `${item.category} • ${item.location}`)
+                );
+
+                const metadata = createElement('div', 'flex items-center gap-4 sm:min-w-[230px] justify-between sm:justify-end');
+                if (isInProgress) {
+                    const progress = createElement('div', 'flex items-center gap-3');
+                    const progressTrack = createElement('div', 'w-28 h-2 rounded-full bg-obsidian-800 overflow-hidden');
+                    const progressBar = createElement('div', 'h-full bg-skybrand-400 rounded-full');
+                    progressBar.style.width = `${item.progress}%`;
+                    progressTrack.appendChild(progressBar);
+                    progress.append(
+                        progressTrack,
+                        createElement('span', 'text-xs font-mono font-bold text-skybrand-400', `${item.progress}%`)
+                    );
+                    metadata.appendChild(progress);
+                } else {
+                    metadata.appendChild(createElement(
+                        'span',
+                        'px-3 py-1 rounded-full bg-skybrand-400/15 border border-skybrand-400/30 text-skybrand-400 text-xs font-bold',
+                        `Entregada • ${item.year}`
+                    ));
+                }
+
+                const icon = createElement('i', 'fa-solid fa-arrow-up-right-from-square text-xs text-steel-400');
+                icon.setAttribute('aria-hidden', 'true');
+                metadata.appendChild(icon);
+                row.append(description, metadata);
+                fragment.appendChild(row);
+            });
+            container.replaceChildren(fragment);
+        }
+
+        function showWorkPreview(e, imgUrl, title) {
+            const box = document.getElementById('floating-preview');
+            const img = document.getElementById('floating-preview-img');
+            const badge = document.getElementById('floating-preview-badge');
+            if (!box || !img) return;
+
+            img.src = imgUrl;
+            img.dataset.fallbackSrc = 'https://placehold.co/800x600/0b0f17/38bdf8?text=OBRA+MULTIOBRAS';
+            delete img.dataset.fallbackApplied;
+            badge.textContent = title;
+            box.classList.remove('opacity-0', 'scale-90');
+            box.classList.add('opacity-100', 'scale-100');
+            moveWorkPreview(e);
+        }
+
+        function moveWorkPreview(e) {
+            const box = document.getElementById('floating-preview');
+            if (!box) return;
+            box.style.left = `${e.clientX + 24}px`;
+            box.style.top = `${e.clientY - 88}px`;
+        }
+
+        function hideWorkPreview() {
+            const box = document.getElementById('floating-preview');
+            if (!box) return;
+            box.classList.add('opacity-0', 'scale-90');
+            box.classList.remove('opacity-100', 'scale-100');
+        }
+
+        // 4. Acordeón de Preguntas Frecuentes
+        function setFaqOpen(item, open, pinned = false) {
+            if (!item) return;
+            item.dataset.pinned = pinned ? 'true' : 'false';
+            item.dataset.open = open ? 'true' : 'false';
+
+            const button = item.querySelector('button');
+            const icon = item.querySelector('.faq-icon');
+            const content = item.querySelector('.faq-content');
+            if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (content) {
+                content.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) {
+                    if (content.hidden) {
+                        content.hidden = false;
+                        item.classList.remove('open');
+                        requestAnimationFrame(() => {
+                            if (item.dataset.open === 'true') item.classList.add('open');
+                        });
+                    } else {
+                        item.classList.add('open');
+                    }
+                } else {
+                    const wasOpen = item.classList.contains('open');
+                    item.classList.remove('open');
+                    if (content.hidden) content.hidden = true;
+                    else if (!wasOpen) {
+                        requestAnimationFrame(() => {
+                            if (item.dataset.open === 'false') content.hidden = true;
+                        });
+                    }
+                }
+            }
+            if (!icon) return;
+
+            icon.classList.toggle('bg-skybrand-400', open);
+            icon.classList.toggle('text-obsidian-950', open);
+            icon.classList.toggle('bg-white/10', !open);
+            icon.classList.toggle('text-white', !open);
+            const iconGlyph = icon.querySelector('i');
+            if (iconGlyph) {
+                iconGlyph.classList.toggle('fa-minus', open);
+                iconGlyph.classList.toggle('fa-plus', !open);
+            }
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            if (!item) return;
+            const isOpen = item.dataset.open === 'true';
+            const isPinned = item.dataset.pinned === 'true';
+
+            document.querySelectorAll('.faq-item').forEach(el => {
+                if (el !== item) setFaqOpen(el, false, false);
+            });
+
+            if (isOpen && isPinned) {
+                setFaqOpen(item, false, false);
+            } else {
+                setFaqOpen(item, true, true);
+            }
+        }
+
+        function handleFaqTransitionEnd(event) {
+            if (event.propertyName !== 'grid-template-rows') return;
+            const content = event.target;
+            const item = content.closest('.faq-item');
+            if (item && !item.classList.contains('open')) content.hidden = true;
+        }
+
+        function handleActionClick(event) {
+            const target = event.target instanceof Element
+                ? event.target.closest('[data-action]')
+                : null;
+            if (!target) return;
+
+            switch (target.dataset.action) {
+                case 'gallery-filter':
+                    filterGallery(target.dataset.filter, target);
+                    break;
+                case 'work-status':
+                case 'work-status-link':
+                    switchWorkStatus(target.dataset.status);
+                    break;
+                case 'toggle-faq':
+                    toggleFaq(target);
+                    break;
+                case 'open-project':
+                    openProjectModal(Number(target.dataset.projectId));
+                    break;
+                case 'close-project-modal':
+                    closeProjectModal();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        function handleActionKeydown(event) {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            const target = event.target instanceof Element
+                ? event.target.closest('[data-action="open-project"][role="button"]')
+                : null;
+            if (!target) return;
+            event.preventDefault();
+            openProjectModal(Number(target.dataset.projectId));
+        }
+
+        function handleImageError(event) {
+            const image = event.target;
+            if (!(image instanceof HTMLImageElement)) return;
+
+            const fallbackSrc = image.dataset.fallbackSrc;
+            if (!fallbackSrc) {
+                console.error('Imagen sin recurso de respaldo:', image.currentSrc || image.src);
+                return;
+            }
+            if (image.dataset.fallbackApplied === 'true') {
+                console.error('No se pudo cargar la imagen ni su respaldo:', image.currentSrc || image.src);
+                return;
+            }
+
+            image.dataset.fallbackApplied = 'true';
+            image.src = fallbackSrc;
+        }
+
+        function initDelegatedInteractions() {
+            document.addEventListener('click', handleActionClick);
+            document.addEventListener('keydown', handleActionKeydown);
+            const faqContainer = document.getElementById('faq-container');
+            if (faqContainer) faqContainer.addEventListener('transitionend', handleFaqTransitionEnd);
+
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            const worksContainer = document.getElementById('works-list-container');
+            if (!worksContainer) return;
+
+            worksContainer.addEventListener('pointerover', event => {
+                const row = event.target instanceof Element
+                    ? event.target.closest('.work-row[data-preview-src]')
+                    : null;
+                if (!row || (event.relatedTarget instanceof Node && row.contains(event.relatedTarget))) return;
+                showWorkPreview(event, row.dataset.previewSrc, row.dataset.previewTitle);
+            });
+            worksContainer.addEventListener('pointermove', event => {
+                const row = event.target instanceof Element
+                    ? event.target.closest('.work-row[data-preview-src]')
+                    : null;
+                if (row) moveWorkPreview(event);
+            });
+            worksContainer.addEventListener('pointerout', event => {
+                const row = event.target instanceof Element
+                    ? event.target.closest('.work-row[data-preview-src]')
+                    : null;
+                if (!row || (event.relatedTarget instanceof Node && row.contains(event.relatedTarget))) return;
+                hideWorkPreview();
+            });
+        }
+
+        function initFaqInteractions() {
+            document.querySelectorAll('.faq-item').forEach(item => {
+                setFaqOpen(item, false, false);
+            });
+        }
+
+        // 5. Inicialización Cinematográfica Segura (con protección try/catch para que nunca quede bloqueada)
+        function hidePreloaderSafely() {
+            const preloader = document.getElementById('preloader');
+            if (preloader && !preloader.classList.contains('loaded')) {
+                preloader.classList.add('loaded');
+            }
+        }
+
+        // Respaldo corto por si la inicialización queda bloqueada
+        setTimeout(hidePreloaderSafely, 300);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDelegatedInteractions();
+            document.querySelectorAll('img[data-fallback-src]').forEach(image => {
+                if (image.complete && image.naturalWidth === 0) handleImageError({ target: image });
+            });
+
+            try {
+                // Renderizar galería y listado inicial de inmediato
+                renderFeaturedGallery('all');
+                switchWorkStatus('proceso');
+                initFaqInteractions();
+            } catch (err) {
+                console.error('Error renderizando contenido inicial:', err);
+            }
+
+            // Mostrar el Hero inmediatamente cuando el DOM esté listo
+            hidePreloaderSafely();
+
+            try {
+                // Inicializar Lenis para desplazamiento suave
+                if (window.Lenis && !prefersReducedMotion) {
+                    const lenis = new Lenis({
+                        duration: 0.65,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                        smoothWheel: true
+                    });
+
+                    if (window.gsap && window.ScrollTrigger) {
+                        lenis.on('scroll', ScrollTrigger.update);
+                        gsap.ticker.add((time) => lenis.raf(time * 1000));
+                        gsap.ticker.lagSmoothing(0);
+                    } else {
+                        const raf = (time) => {
+                            lenis.raf(time);
+                            requestAnimationFrame(raf);
+                        };
+                        requestAnimationFrame(raf);
+                    }
+
+                    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                        anchor.addEventListener('click', (e) => {
+                            const targetId = anchor.getAttribute('href');
+                            if (targetId && targetId.length > 1) {
+                                const targetEl = document.querySelector(targetId);
+                                if (targetEl) {
+                                    e.preventDefault();
+                                    lenis.scrollTo(targetEl, { offset: -80 });
+                                }
+                            }
+                        });
+                    });
+                }
+            } catch (err) {
+                console.warn('Lenis fallback activo:', err);
+            }
+
+            try {
+                // Coreografía GSAP + ScrollTrigger
+                if (window.gsap && window.ScrollTrigger) {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    const capabilityCounters = document.querySelectorAll('#capacidad .counter-num');
+                    if (capabilityCounters.length) {
+                        if (prefersReducedMotion) {
+                            capabilityCounters.forEach(counter => {
+                                const target = Number(counter.dataset.target);
+                                if (!Number.isFinite(target)) {
+                                    console.error('Valor inválido en el contador de capacidad:', counter);
+                                    return;
+                                }
+                                counter.textContent = String(target);
+                            });
+                        } else {
+                            let countersHaveStarted = false;
+                            capabilityCounters.forEach(counter => {
+                                counter.textContent = '0';
+                            });
+
+                            ScrollTrigger.create({
+                                trigger: '#capacidad',
+                                start: 'top 80%',
+                                onEnter: () => {
+                                    if (countersHaveStarted) return;
+                                    countersHaveStarted = true;
+
+                                    capabilityCounters.forEach(counter => {
+                                        const target = Number(counter.dataset.target);
+                                        if (!Number.isFinite(target)) {
+                                            console.error('Valor inválido en el contador de capacidad:', counter);
+                                            return;
+                                        }
+
+                                        const count = { value: 0 };
+                                        gsap.to(count, {
+                                            value: target,
+                                            duration: 2.2,
+                                            ease: 'power1.out',
+                                            onUpdate: () => {
+                                                counter.textContent = String(Math.round(count.value));
+                                            },
+                                            onComplete: () => {
+                                                counter.textContent = String(target);
+                                            }
+                                        });
+                                    });
+                                }
+                            });
+                        }
+                    }
+
+                    if (!prefersReducedMotion) {
+                    // Dividir títulos en letras dentro de máscaras recortadas.
+                        document.querySelectorAll('.split-title').forEach(titleEl => {
+                            titleEl.setAttribute('aria-label', titleEl.textContent.replace(/\s+/g, ' ').trim());
+                            const walkAndWrap = (node) => {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    const text = node.textContent;
+                                    if (!text.trim()) return;
+                                    const fragment = document.createDocumentFragment();
+                                    text.split(/(\s+)/).forEach(part => {
+                                        if (/^\s+$/.test(part)) {
+                                            fragment.appendChild(document.createTextNode(part));
+                                        } else if (part.length > 0) {
+                                            const mask = document.createElement('span');
+                                            mask.className = 'split-line-mask';
+                                            const inner = document.createElement('span');
+                                            inner.className = 'split-word';
+                                            Array.from(part).forEach(char => {
+                                                const letter = document.createElement('span');
+                                                letter.className = 'split-char';
+                                                letter.setAttribute('aria-hidden', 'true');
+                                                letter.textContent = char;
+                                                inner.appendChild(letter);
+                                            });
+                                            mask.appendChild(inner);
+                                            fragment.appendChild(mask);
+                                        }
+                                    });
+                                    node.parentNode.replaceChild(fragment, node);
+                                } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') {
+                                    Array.from(node.childNodes).forEach(walkAndWrap);
+                                }
+                            };
+                            Array.from(titleEl.childNodes).forEach(walkAndWrap);
+                        });
+
+                        // Dividir titular del Hero letra por letra
+                        document.querySelectorAll('#hero-headline .hero-line').forEach(line => {
+                            const rawText = line.textContent;
+                            const fragment = document.createDocumentFragment();
+                            rawText.split('').forEach(char => {
+                                const span = document.createElement('span');
+                                if (char === ' ') {
+                                    span.className = 'inline-block';
+                                    span.textContent = '\u00a0';
+                                } else {
+                                    span.className = 'hero-char';
+                                    span.textContent = char;
+                                }
+                                fragment.appendChild(span);
+                            });
+                            line.replaceChildren(fragment);
+                        });
+
+
+                    // Barra superior de progreso
+                    gsap.to('#scroll-progress', {
+                        scaleX: 1,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: document.body,
+                            start: 'top top',
+                            end: 'bottom bottom',
+                            scrub: 0.2
+                        }
+                    });
+
+                    // Animación de entrada del Hero
+                    gsap.from('.hero-char', {
+                        yPercent: 38,
+                        opacity: 0.45,
+                        duration: 0.65,
+                        stagger: 0.025,
+                        ease: 'power2.out',
+                        delay: 0
+                    });
+
+                    gsap.from('.hero-fade-el', {
+                        y: 22,
+                        opacity: 0,
+                        duration: 0.5,
+                        stagger: 0.1,
+                        ease: 'power3.out',
+                        delay: 0.05
+                    });
+
+                    // Parallax continuo en imagen del Hero
+                    gsap.to('#hero-bg-img', {
+                        yPercent: 8,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '#inicio',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: true
+                        }
+                    });
+
+                    // Profundidad Parallax en marcos .depth-frame
+                    document.querySelectorAll('.depth-frame').forEach(frame => {
+                        const img = frame.querySelector('.depth-img');
+                        if (img) {
+                            gsap.fromTo(img,
+                                { yPercent: -4 },
+                                {
+                                    yPercent: 4,
+                                    ease: 'none',
+                                    scrollTrigger: {
+                                        trigger: frame,
+                                        start: 'top bottom',
+                                        end: 'bottom top',
+                                        scrub: true
+                                    }
+                                }
+                            );
+                        }
+                    });
+
+                    // Revelado de letras que se repite al entrar y al volver a la sección.
+                    document.querySelectorAll('.split-title').forEach(title => {
+                        const letters = title.querySelectorAll('.split-char');
+                        if (letters.length) {
+                            gsap.fromTo(letters,
+                                { yPercent: 110, opacity: 0, rotateX: -28, transformOrigin: '50% 100%' },
+                                {
+                                    yPercent: 0,
+                                    opacity: 1,
+                                    rotateX: 0,
+                                    duration: 0.65,
+                                    stagger: 0.018,
+                                    ease: 'power3.out',
+                                    scrollTrigger: {
+                                        trigger: title,
+                                        start: 'top 85%',
+                                        toggleActions: 'play none restart reverse'
+                                    }
+                                }
+                            );
+                        }
+                    });
+
+                    // Revelado suave de subtítulos
+                    document.querySelectorAll('.scroll-fade').forEach(el => {
+                        gsap.fromTo(el,
+                            { y: 24, opacity: 0 },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.65,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    trigger: el,
+                                    start: 'top 88%',
+                                    toggleActions: 'play none restart reverse'
+                                }
+                            }
+                        );
+                    });
+
+                    // Escala de profundidad en contenedores
+                    document.querySelectorAll('.scroll-scale').forEach(el => {
+                        gsap.fromTo(el,
+                            { scale: 0.96, y: 20, opacity: 0 },
+                            {
+                                scale: 1,
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.7,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    trigger: el,
+                                    start: 'top 88%',
+                                    toggleActions: 'play none restart reverse'
+                                }
+                            }
+                        );
+                    });
+
+                    // Entrada escalonada de tarjetas al bajar y al volver a subir
+                    document.querySelectorAll('.stagger-cards').forEach(group => {
+                        const cards = group.querySelectorAll('.stagger-item');
+                        if (!cards.length) return;
+
+                        gsap.fromTo(cards,
+                            { y: 28, opacity: 0 },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.65,
+                                stagger: 0.08,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    trigger: group,
+                                    start: 'top 88%',
+                                    toggleActions: 'play none restart reverse'
+                                }
+                            }
+                        );
+                    });
+                    }
+
+                }
+            } catch (err) {
+                console.warn('GSAP fallback activo:', err);
+            }
+
+            const refreshScrollAnimations = () => {
+                if (window.ScrollTrigger) ScrollTrigger.refresh();
+            };
+            window.addEventListener('load', refreshScrollAnimations, { once: true });
+            if (document.fonts) document.fonts.ready.then(refreshScrollAnimations);
+
+            if (window.gsap && !prefersReducedMotion) {
+                document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                    const moveX = gsap.quickTo(btn, 'x', { duration: 0.25, ease: 'power3.out' });
+                    const moveY = gsap.quickTo(btn, 'y', { duration: 0.25, ease: 'power3.out' });
+                    btn.addEventListener('pointermove', event => {
+                        if (event.pointerType !== 'mouse') return;
+                        const rect = btn.getBoundingClientRect();
+                        moveX((event.clientX - rect.left - rect.width / 2) * 0.12);
+                        moveY((event.clientY - rect.top - rect.height / 2) * 0.12);
+                    });
+                    btn.addEventListener('pointerleave', () => {
+                        moveX(0);
+                        moveY(0);
+                    });
+                });
+            }
+
+            // Mantener la navegación transparente sobre el hero y clara al salir de él.
+            const navbar = document.getElementById('navbar');
+            const hero = document.getElementById('inicio');
+            const navSurface = navbar && navbar.querySelector('nav');
+            if (navbar && hero && navSurface) {
+                const updateNavbarAppearance = () => {
+                    navbar.classList.toggle(
+                        'nav-scrolled',
+                        hero.getBoundingClientRect().bottom <= navSurface.offsetHeight
+                    );
+                };
+
+                window.addEventListener('scroll', updateNavbarAppearance, { passive: true });
+                window.addEventListener('resize', updateNavbarAppearance, { passive: true });
+                updateNavbarAppearance();
+            }
+
+            // Menú móvil
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                const setMobileMenuOpen = (isOpen) => {
+                    mobileMenu.classList.toggle('hidden', !isOpen);
+                    mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    mobileBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+                    const icon = mobileBtn.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('fa-xmark', isOpen);
+                        icon.classList.toggle('fa-bars', !isOpen);
+                    }
+                };
+                mobileBtn.addEventListener('click', () => {
+                    setMobileMenuOpen(mobileBtn.getAttribute('aria-expanded') !== 'true');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => setMobileMenuOpen(false));
+                });
+                document.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') setMobileMenuOpen(false);
+                });
+            }
+
+            // Cerrar modal con Escape o clic fuera
+            document.getElementById('project-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'project-modal') closeProjectModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeProjectModal();
+            });
+
+            // Formulario de cotización
+            const quoteForm = document.getElementById('quoteForm');
+            const successMsg = document.getElementById('formSuccessMsg');
+            quoteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(quoteForm);
+                const details = [
+                    `Nombre y cargo: ${String(formData.get('name')).trim()}`,
+                    `Empresa: ${String(formData.get('company')).trim()}`,
+                    `Correo: ${String(formData.get('email')).trim()}`,
+                    `División: ${String(formData.get('area')).trim()}`,
+                    `Requerimiento: ${String(formData.get('message')).trim()}`
+                ].join('\n');
+
+                const whatsappLink = document.getElementById('whatsappFallbackLink');
+                whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(details)}`;
+                whatsappLink.classList.remove('hidden');
+                document.getElementById('formStatusHeading').textContent = 'Tu solicitud está lista para enviar por WhatsApp.';
+                document.getElementById('formStatusCopy').textContent = 'Revisa el mensaje y confirma su envío dentro de WhatsApp.';
+                successMsg.classList.remove('hidden');
+            });
+
+            // Gráficos Chart.js
+            try {
+                if (window.Chart) {
+                    const ctxEff = document.getElementById('efficiencyChart');
+                    if (ctxEff) {
+                        new Chart(ctxEff.getContext('2d'), {
+                            type: 'bar',
+                            data: {
+                                labels: ['Ingeniería', 'Procura', 'Obra Civil', 'Industrial'],
+                                datasets: [{
+                                    data: [99, 96, 98, 97],
+                                    backgroundColor: ['#38bdf8', '#ffffff', '#94a3b8', '#0ea5e9'],
+                                    borderRadius: 6
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: prefersReducedMotion ? false : { duration: 1000 },
+                                plugins: { legend: { display: false } },
+                                scales: {
+                                    y: { min: 80, max: 100, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                                    x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 10 } } }
+                                }
+                            }
+                        });
+                    }
+
+                    const ctxSec = document.getElementById('sectorsChart');
+                    if (ctxSec) {
+                        new Chart(ctxSec.getContext('2d'), {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Industrial y Petrolero', 'Construcción Civil', 'Procura'],
+                                datasets: [{
+                                    data: [45, 35, 20],
+                                    backgroundColor: ['#38bdf8', '#ffffff', '#64748b'],
+                                    borderColor: '#0b0f17',
+                                    borderWidth: 3
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: prefersReducedMotion ? false : { duration: 1000 },
+                                cutout: '68%',
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: { color: '#cbd5e1', padding: 12, usePointStyle: true, font: { size: 10 } }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            } catch (err) {
+                console.warn('Chart.js fallback:', err);
+            }
+        });
+        })();
+    </script>
+</body>
+</html>
