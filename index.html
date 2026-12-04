@@ -1067,6 +1067,32 @@
         body.compact-landing #faq .max-w-7xl {
             gap: 0;
         }
+        #whatsapp-cta {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 9999px;
+            background: #25d366;
+            color: #052e16;
+            font-size: 0.875rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        #whatsapp-cta:hover {
+            background: #20bd5a;
+            transform: translateY(-2px);
+        }
+        #whatsapp-cta:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 3px;
+        }
         body.compact-landing footer .max-w-7xl > .grid > div:nth-child(2),
         body.compact-landing footer .max-w-7xl > .grid > div:nth-child(3) {
             display: none;
@@ -1904,8 +1930,7 @@
                         Cuéntanos el alcance de tu proyecto y nuestro equipo te ayudará a evaluar la mejor solución.
                         </p>
                         <div class="space-y-2.5 pt-2 text-xs sm:text-sm text-steel-200">
-                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-skybrand-400"></i> <a href="tel:+584147857408" class="hover:text-skybrand-400">0414 7857408</a></p>
-                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-skybrand-400"></i> <a href="tel:+584248432247" class="hover:text-skybrand-400">0424 8432247</a></p>
+                            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-skybrand-400"></i> <a href="tel:+584129300965" class="hover:text-skybrand-400">+58 412-9300965</a></p>
                             <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-skybrand-400"></i> Lunes a Viernes • 8:00 AM - 5:00 PM</p>
                             <p>RIF J-40713527-9</p>
                         </div>
@@ -2009,7 +2034,7 @@
                 <div class="md:col-span-3">
                     <h3 class="text-[11px] font-bold uppercase tracking-[0.22em] text-white mb-4">Información</h3>
                     <div class="space-y-2.5 text-sm text-white/75">
-                        <p>0414 7857408 / 0424 8432247</p>
+                        <p>+58 412-9300965</p>
                         <p>Centro Empresarial Vidoño, Barcelona</p>
                         <p>RIF J-40713527-9</p>
                         <a href="#contacto" class="inline-block pt-2 font-bold text-white hover:text-skybrand-400 transition-colors">Solicitar cotización</a>
@@ -2025,6 +2050,10 @@
             </div>
         </div>
     </footer>
+
+    <a id="whatsapp-cta" href="https://wa.me/584129300965" target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp al +58 412-9300965">
+        <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+    </a>
 
     <!-- =====================================================================
          MODAL DE FICHA TÉCNICA DE OBRA (AL HACER CLIC EN CUALQUIER PROYECTO)
@@ -2066,7 +2095,7 @@
     <script>
         (() => {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const whatsappNumber = '584147857408';
+        const whatsappNumber = '584129300965';
         document.addEventListener('error', handleImageError, true);
 
         // 1. Capacidades destacadas
