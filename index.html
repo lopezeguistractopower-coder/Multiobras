@@ -472,6 +472,31 @@
             background: #fff;
             border-color: #dbe3ec;
         }
+        .supplier-category {
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .supplier-category:first-child {
+            border-top: 0;
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .supplier-category {
+                border-top: 0;
+            }
+            .supplier-category:nth-child(even) {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .supplier-category:nth-child(n + 3) {
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
+        @media (min-width: 1024px) {
+            .supplier-category {
+                border-top: 0;
+            }
+            .supplier-category + .supplier-category {
+                border-left: 1px solid rgba(255, 255, 255, 0.14);
+            }
+        }
         .sector-band {
             padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 5vw, 5rem);
             background: #f7f8fb;
@@ -1523,6 +1548,36 @@
                 <div class="lg:col-span-5 depth-frame h-56 sm:h-64 rounded-2xl border border-white/10">
                     <img src="assets/transporte-alquiler-vehiculos.jpeg" alt="Flota de camionetas Nissan para transporte y alquiler de vehículos" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="industrial-part-supplier" aria-labelledby="industrial-part-supplier-title" class="relative py-14 px-4 sm:px-8 bg-obsidian-900 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <h2 id="industrial-part-supplier-title" class="font-condensed font-extrabold text-4xl sm:text-5xl text-white uppercase tracking-tight mb-10 sm:mb-12">
+                Industrial Parts Supplier
+            </h2>
+            <div class="supplier-categories grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 rounded-xl overflow-hidden border border-white/10 bg-obsidian-950">
+                <article class="supplier-category p-5">
+                    <i class="fa-solid fa-fan mb-3 text-xl text-skybrand-400" aria-hidden="true"></i>
+                    <h3 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase leading-tight">Gas Turbines</h3>
+                </article>
+                <article class="supplier-category p-5">
+                    <i class="fa-solid fa-gears mb-3 text-xl text-skybrand-400" aria-hidden="true"></i>
+                    <h3 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase leading-tight">Gas / Diesel Turbines</h3>
+                </article>
+                <article class="supplier-category p-5">
+                    <i class="fa-solid fa-gauge-high mb-3 text-xl text-skybrand-400" aria-hidden="true"></i>
+                    <h3 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase leading-tight">Gas Compressors</h3>
+                </article>
+                <article class="supplier-category p-5">
+                    <i class="fa-solid fa-filter mb-3 text-xl text-skybrand-400" aria-hidden="true"></i>
+                    <h3 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase leading-tight">Air Filters</h3>
+                </article>
+                <article class="supplier-category p-5">
+                    <i class="fa-solid fa-compass mb-3 text-xl text-skybrand-400" aria-hidden="true"></i>
+                    <h3 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase leading-tight">Aids to Navigation</h3>
+                </article>
             </div>
         </div>
     </section>
